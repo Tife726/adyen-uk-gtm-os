@@ -2,7 +2,7 @@
 
 - **Endpoint:** `companyenrich.companies.enrich` (treg), $0.0098 per company found, no expansions
 - **Date run:** 2026-12-09
-- **Calls:** 15. **Spent:** $0.147.
+- **Calls:** 16 (15, plus 1 re-run for GAIL's on the right domain). **Spent:** $0.1568.
 
 The API returns two employee ranges:
 - **Reported:** `reportedEmployees`. Read as the company's self-reported size, likely its LinkedIn size band (INFERRED: the API docs do not define it).
@@ -25,10 +25,10 @@ The ICP check uses the reported range.
 | LEON | leon.co | United Kingdom (London) | Hospitality | 1K-5K | 201-500 | treg companyenrich, 2026-12-09 |
 | itsu | itsu.com | United Kingdom (London) | Food and Beverage Services | 1K-5K | 201-500 | treg companyenrich, 2026-12-09 |
 | Wasabi | wasabi.uk.com | United Kingdom (London) | Food and Beverage Services | 1K-5K | 201-500 | treg companyenrich, 2026-12-09 |
-| Gail | gail.co.uk | United Kingdom (city Not found) | Not found | Not found | Not found | treg companyenrich, 2026-12-09 |
+| GAIL's | gails.com | United Kingdom (London) | Retail (also listed: Hospitality/Restaurants) | 1K-5K | 501-1K | treg companyenrich, 2026-12-09 |
 | Tortilla | tortilla.co.uk | United Kingdom (London) | Restaurants | 1K-5K | 201-500 | treg companyenrich, 2026-12-09 |
 
 ## Notes
 
 - **Blue Diamond:** the API places HQ in Newent, UK, on the .gg domain. Matrix 1 said the head office is in Guernsey. The two sources disagree; still to confirm which is right.
-- **GAIL's:** the record for gail.co.uk has a name ("Gail") and a country, nothing else. It may not be GAIL's Bakery, or the bakery may use another domain (INFERRED). Not checked further, to stay within the budget.
+- **GAIL's:** first enriched on the wrong domain (gail.co.uk), which returned a name and a country only. Re-run on gails.com (the domain confirmed by web search) on 2026-12-09: the row above. All 15 companies now pass the ICP box on HQ and reported employees.
