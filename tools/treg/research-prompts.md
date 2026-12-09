@@ -1,7 +1,9 @@
 # treg research prompts (run in Claude Code inside this folder)
 
 treg runs from this laptop only (its API isn't reachable from Claude's cloud workspace).
-Login: `.treg/config.json` in this folder (gitignored). `.claude/settings.local.json` sets TREG_CONFIG to it.
+## Prompt 0: connect treg to this folder (once)
+
+Reuse my existing treg login for this project only: create .claude/settings.local.json with an env setting TREG_CONFIG set to /Users/mac/Documents/adyen-gtm-os/.treg/config.json, and make sure .treg/ and .claude/settings.local.json are in .gitignore. Then start a new session and run `treg balance` to confirm it works.
 Budget for both prompts: $0.30 total. Check the price before every call.
 
 ## Prompt 1: measure the replatform signal (S1)
