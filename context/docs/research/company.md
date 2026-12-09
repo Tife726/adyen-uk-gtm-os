@@ -42,7 +42,7 @@ All sources checked 2026-12-09.
 | 2026 hiring target: 1,000 to 1,100 net new FTEs (550 to 650 excluding acquisitions). | https://www.fxcintel.com/research/analysis/adyen-q3-2026-earnings |
 | Employees: 4,771 (third-party figure). | https://stockanalysis.com/quote/ams/ADYEN/revenue/ |
 | Homepage claims: 99.999% uptime, 150+ currencies, 200+ local payment methods, 29 global offices. | https://www.adyen.com/?facet1=pdf |
-| Funding | Public company listed in Amsterdam (AMS: ADYEN), so venture rounds don't apply. | https://www.adyen.com/press-and-media/adyen-publishes-h2-2025-financial-results-3pgu2 |
+| Funding: public company listed in Amsterdam (AMS: ADYEN), so venture rounds don't apply. | https://www.adyen.com/press-and-media/adyen-publishes-h2-2025-financial-results-3pgu2 |
 
 ## Leadership
 
