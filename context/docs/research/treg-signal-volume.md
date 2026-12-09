@@ -43,4 +43,4 @@ Counts only. Raw job posts were kept outside the repo (they contain people's dat
 
 - Measured floor: **2 retailer or F&B companies a month** across the 10 platforms in UK and Ireland. The same few posts kept coming back across the 20 searches, whatever platform was named. In the one search checked deeper (positions 5 to 10), no new match turned up. So the unchecked posts probably hold few more, but this was not measured.
 - Store-system platforms (LS Retail, Oracle Retail, Cegid, Aptos, NewStore, PredictSpring, Teamwork) showed 0 retailer posts. Their posts come from SIs and recruiters. Not measured: whether those name the retail client in the description.
-- To get a fuller count: check every page-1 description (about 255 more calls, about $0.26), widen the window to 60 days, and add Shopify Plus. The matrix filter has both of those; this run did not.
+- To get a fuller count: check every page-1 description (about 255 more calls, about $0.26), widen the window to 60 days. (Adding Shopify Plus was suggested here, but on 2026-12-09 it was removed from the matrix filter to match the spec: no verified Adyen partnership.)
