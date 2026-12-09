@@ -38,7 +38,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - HubSpot: CRM. n8n: scheduling, reply handling, weekly report.
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
-- Miro: GTM system diagram (board link goes here and in gtm-system.md once drawn). Notion: published copy of the docs (link goes here once published). GitHub stays the source of truth.
+- Miro: GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/ Notion: published copy of the docs (link goes here once published). GitHub stays the source of truth.
 
 ## Skills
 `signal-matrix`, `campaign-strategy`, `build-workflow-spec`, `campaign-copy`, `miro-gtm-flowchart`, `build-clay`, `clay-build-plan`, `prompt-builder`, `campaign-contract`, `design-clay-table-json`, `import-clay-table`, `save-clay-schema`, `calculate-costs`, `workspace-cost-audit`, `export-tables`, `campaign-qa`, `crawl4ai`, `agent-browser`, `inbox-placement-test`.

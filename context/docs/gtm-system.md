@@ -1,5 +1,7 @@
 # Adyen outbound GTM system: Unified Commerce, UK & Ireland
 
+Miro board: https://miro.com/app/board/uXjVEE-qShg=/
+
 The whole outbound machine, designed before touching a tool. Inputs: `context/icp/icp.md`, `personas.md`, `signal-matrix.md`.
 Tools: Claude Code + GitHub (Context OS), Clay (signals, enrichment, routing, people, emails), treg (paid lookups when Clay lacks a source), HubSpot (CRM), PlusVibe (email sending), HeyReach (LinkedIn steps; to confirm in Week 2), n8n (glue: replies, alerts, weekly report).
 
@@ -32,7 +34,7 @@ Tools: Claude Code + GitHub (Context OS), Clay (signals, enrichment, routing, pe
 
 ## Flowchart
 
-GitHub draws this automatically. A Miro version is planned (stretch step 13); its link goes here. The Miro spec is ready in `diagrams/adyen-uk-gtm-system.json`.
+GitHub draws this automatically. The Miro version is on the board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/ (built from `diagrams/adyen-uk-gtm-system.json`).
 
 ```mermaid
 flowchart TD
