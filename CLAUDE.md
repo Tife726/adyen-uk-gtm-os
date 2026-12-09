@@ -1,4 +1,4 @@
-# CLAUDE.md: Adyen GTM Context OS
+# CLAUDE.md: Adyen UK & Ireland GTM Context OS (adyen-uk-gtm-os)
 
 ## Company
 Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in apps, plus risk, loyalty, billing and financial products. This OS covers one motion: Unified Commerce for UK & Ireland multi-location retail and F&B. Educational project from public sources, not affiliated with Adyen.

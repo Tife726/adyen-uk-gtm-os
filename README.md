@@ -1,4 +1,4 @@
-# adyen-gtm-os
+# adyen-uk-gtm-os
 
 A GTM Context OS for Adyen (adyen.com), built while following the Treford GTM Engineering Bootcamp (Week 1).
 
