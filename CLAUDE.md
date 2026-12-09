@@ -32,7 +32,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - Never commit `.env`, API keys, lead lists or personal data.
 
 ## Tools
-- Claude Code + GitHub: where the Context OS lives; GitHub is the source of truth.
+- Claude Code + GitHub: where the Context OS lives; GitHub is the source of truth: https://github.com/Tife726/adyen-uk-gtm-os (public).
 - Clay: signals, enrichment, ICP check, people, email waterfall.
 - treg (CLI): paid data lookups. Check the price before every call.
 - HubSpot: CRM. n8n: scheduling, reply handling, weekly report.
