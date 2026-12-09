@@ -6,15 +6,16 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 ## How this folder works
 - `CLAUDE.md`: this map. Read first, every session. `README.md`: what this repo is.
 - `.claude/skills/`: skills from the GTM Starter Kit. Use when a task matches one (list below).
+- `.claude/settings.json`: enables the Miro plugin for this project only. `.claude/settings.local.json` (gitignored, never commit) points treg at its login with TREG_CONFIG.
 - `context/docs/research/`: raw facts with a source URL and date on every line. Read before writing any context doc.
-  - `company.md` (products, pricing, financials, leadership), `customers.md` (named customers, quotes), `competitors.md`, `market.md` (UK card-fee regulation, agentic commerce), `signals.md` (triggers seen in public wins), `voice.md` (Adyen's own words).
+  - `company.md` (products, pricing, financials, leadership), `customers.md` (named customers, quotes), `competitors.md`, `market.md` (UK card-fee regulation, agentic commerce), `signals.md` (triggers seen in public wins), `voice.md` (Adyen's own words), `firmographics.md` (treg check of the 15 Matrix 1 companies), `treg-signal-volume.md` (measured S1 replatform volume, counts only).
 - `context/icp/`: read before any campaign work.
   - `icp.md`: five layers, not a fit, open questions, challenge log.
   - `personas.md`: champion (Head of Payments / Ecommerce), economic buyer (CFO), influencer (CTO).
   - `signal-matrix.md`: segments x personas, 9 scored signals, 4 priorities, workflow tracker.
 - `context/docs/gtm-system.md`: the outbound system, 13 steps, tools, decisions, feedback loop, Mermaid chart. Read before designing any workflow.
 - `context/positioning/`, `context/messaging/`, `context/brand-kit/`: empty for now (stretch step 10). `/campaign-copy` creates `context/messaging/facts.md`.
-- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview).
+- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview). The board has small fixes the SVG lacks (see work log 2026-12-09 21:06): rebuilding and re-sending would undo them.
 - `knowledge-base/playbooks/`: method docs the skills read (signal matrix, workflow anatomy, copy rules, Clay).
 - `knowledge-base/learnings/`: what worked and what didn't. Write here after every weekly review.
 - `meetings/`: call notes, one file per meeting.
@@ -38,7 +39,8 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - HubSpot: CRM. n8n: scheduling, reply handling, weekly report.
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
-- Miro: GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/ Notion: published copy of the docs (link goes here once published). GitHub stays the source of truth.
+- Miro (plugin miro@miro-ai, project scope): GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/
+- Notion: published copy of the docs (link goes here once published). GitHub stays the source of truth.
 
 ## Skills
 `signal-matrix`, `campaign-strategy`, `build-workflow-spec`, `campaign-copy`, `miro-gtm-flowchart`, `build-clay`, `clay-build-plan`, `prompt-builder`, `campaign-contract`, `design-clay-table-json`, `import-clay-table`, `save-clay-schema`, `calculate-costs`, `workspace-cost-audit`, `export-tables`, `campaign-qa`, `crawl4ai`, `agent-browser`, `inbox-placement-test`.
