@@ -65,3 +65,5 @@ Branch coverage: every cell has `{{platform_name}}`, `{{job_title}}` and segment
 
 ## 7. Cadence and channel [ENGINE]
 Always-on, weekly run (job posts are high velocity). 3 emails over about 10 days (PlusVibe) + 2 LinkedIn touches (HeyReach). Re-entry allowed after 90 days if a new replatform post appears.
+
+**Measured volume (treg, 2026-12-09, see `context/docs/research/treg-signal-volume.md`):** in the last 30 days across UK + IE, the trigger fired on 9 posts from 8 companies, and only **2 were retailers or F&B chains**. That is a floor (page 1 only, 69 of 324 descriptions checked, 30 days not 60), but it scores 1 on volume: a weekly run would surface well under one new account a week. Ways to widen the trigger are proposed in the work log, 2026-12-09; none are approved, so signal 1 stays as in section 4.
