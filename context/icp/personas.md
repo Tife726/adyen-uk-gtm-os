@@ -8,7 +8,7 @@ Three people buy. Quotes are real words from buyers in public Adyen stories or i
 |---|---|
 | Titles | Head of Payments, Payments Manager, Payments Lead, Head of Ecommerce, Head of Digital, Omnichannel Director |
 | Measured on | Authorisation rate, checkout conversion, fraud rate, cost of acceptance (INFERRED from the results Adyen publishes: R.M.Williams 94.1% authorisation, True Alliance under 0.1% fraud, customers.md) |
-| Top pains, in buyers' words | 1. Running "a disconnected payments system" (R.M.Williams story, customers.md). 2. Wanting to analyse "data from all our sales channels across one platform" (END. Clothing CTO, https://intelligentcio.com/eu/?p=112365). 3. Fraud online (True Alliance, customers.md) |
+| Top pains, in buyers' words | 1. Running "the disconnected payments system" (R.M.Williams case study, written by Adyen, not a buyer quote: https://www.adyen.com/knowledge-hub/rmwilliams-unified-commerce). 2. Wanting to analyse "data from all our sales channels across one platform" (END. Clothing CTO, https://intelligentcio.com/eu/?p=112365). 3. Fraud online (True Alliance, customers.md) |
 | What makes them look | International expansion, a new channel (app, marketplace), a new POS or ecommerce platform (signals.md) |
 | Objections | INFERRED: "Migration is a big project"; "We just signed with our current provider"; "Our POS vendor decides the payments partner" |
 
