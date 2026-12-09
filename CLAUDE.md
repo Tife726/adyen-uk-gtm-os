@@ -20,7 +20,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - `knowledge-base/learnings/`: what worked and what didn't. Write here after every weekly review.
 - `meetings/`: call notes, one file per meeting.
 - `output/campaigns/pos-replatform-uk/workflow-spec.md`: the target workflow (POS or ecommerce replatform). STRUCTURE-APPROVED, copy pending.
-- `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro, Notion), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
+- `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro; the Notion prompt is dropped), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
 - `weekly-priorities/`: one file per ISO week, linked to the work log of the same name.
 - `work-log/`: one file per ISO week; every change gets a timestamped entry.
 
@@ -40,7 +40,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
 - Miro (plugin miro@miro-ai, project scope): GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/
-- Notion: published copy of the docs (link goes here once published). GitHub stays the source of truth.
+- GitHub is the only published copy of the docs (Notion dropped 2026-12-09).
 
 ## Skills
 `signal-matrix`, `campaign-strategy`, `build-workflow-spec`, `campaign-copy`, `miro-gtm-flowchart`, `build-clay`, `clay-build-plan`, `prompt-builder`, `campaign-contract`, `design-clay-table-json`, `import-clay-table`, `save-clay-schema`, `calculate-costs`, `workspace-cost-audit`, `export-tables`, `campaign-qa`, `crawl4ai`, `agent-browser`, `inbox-placement-test`.
