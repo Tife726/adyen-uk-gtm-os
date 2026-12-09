@@ -1,8 +1,8 @@
 # Workflow spec: POS or ecommerce replatform (UK & Ireland)
 
-**Status:** DRAFT 2026-12-09 · signals table approved · angle matrix awaiting approval · copy not started
+**Status:** STRUCTURE-APPROVED 2026-12-09 · copy pending
 
-**Source:** signal S1 / workflow W1 in `context/icp/signal-matrix.md`. Built with `/build-workflow-spec` method.
+**Source:** signal S1 / workflow W1 (priority signal 1) in `context/icp/signal-matrix.md`. Built with `/build-workflow-spec` method.
 **Built on:** `context/icp/icp.md`, `context/icp/personas.md`, `context/docs/gtm-system.md`, `knowledge-base/playbooks/workflow-anatomy.md`.
 **Facts:** `context/messaging/facts.md` does not exist yet, so every customer name or number in copy is a `{{placeholder}}` until `/campaign-copy` creates it.
 
@@ -38,7 +38,7 @@ A UK or Irish multi-location retailer or F&B chain has posted a job in the last 
 
 Shopify Plus left out: no verified Adyen partnership found.
 
-## 5. Routing matrix with angles [ENGINE] (AWAITING APPROVAL)
+## 5. Routing matrix with angles [ENGINE] (approved 2026-12-09)
 2 platform sides × 3 segments = 6 cells.
 
 | Cell | Deterministic read | What it tells us (inferred situation) | The angle it earns |

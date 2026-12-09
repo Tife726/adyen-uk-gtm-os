@@ -4,19 +4,22 @@
 Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in apps, plus risk, loyalty, billing and financial products. This OS covers one motion: Unified Commerce for UK & Ireland multi-location retail and F&B. Educational project from public sources, not affiliated with Adyen.
 
 ## How this folder works
-- `CLAUDE.md`: this map. Read first, every session.
+- `CLAUDE.md`: this map. Read first, every session. `README.md`: what this repo is.
 - `.claude/skills/`: skills from the GTM Starter Kit. Use when a task matches one (list below).
-- `context/docs/research/`: raw facts with sources (company, customers, competitors, market, signals, voice). Read before writing any context doc.
-- `context/icp/`: `icp.md` (five layers + not a fit), `personas.md` (three buyers), `signal-matrix.md` (segments, signals, priorities). Read before any campaign work.
-- `context/positioning/`: positioning, value prop, competitors. Empty for now (stretch step 10).
-- `context/messaging/`: messaging and `facts.md`. Empty for now; `/campaign-copy` creates `facts.md`.
-- `context/brand-kit/`: tone of voice. Empty for now; see `context/docs/research/voice.md`.
-- `context/docs/gtm-system.md`: the outbound system end to end. Read before designing any workflow.
+- `context/docs/research/`: raw facts with a source URL and date on every line. Read before writing any context doc.
+  - `company.md` (products, pricing, financials, leadership), `customers.md` (named customers, quotes), `competitors.md`, `market.md` (UK card-fee regulation, agentic commerce), `signals.md` (triggers seen in public wins), `voice.md` (Adyen's own words).
+- `context/icp/`: read before any campaign work.
+  - `icp.md`: five layers, not a fit, open questions, challenge log.
+  - `personas.md`: champion (Head of Payments / Ecommerce), economic buyer (CFO), influencer (CTO).
+  - `signal-matrix.md`: segments x personas, 9 scored signals, 4 priorities, workflow tracker.
+- `context/docs/gtm-system.md`: the outbound system, 13 steps, tools, decisions, feedback loop, Mermaid chart. Read before designing any workflow.
+- `context/positioning/`, `context/messaging/`, `context/brand-kit/`: empty for now (stretch step 10). `/campaign-copy` creates `context/messaging/facts.md`.
+- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview).
 - `knowledge-base/playbooks/`: method docs the skills read (signal matrix, workflow anatomy, copy rules, Clay).
 - `knowledge-base/learnings/`: what worked and what didn't. Write here after every weekly review.
 - `meetings/`: call notes, one file per meeting.
-- `output/campaigns/`: one folder per workflow, each with `workflow-spec.md`.
-- `tools/`: rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each has a README.
+- `output/campaigns/pos-replatform-uk/workflow-spec.md`: the target workflow (POS or ecommerce replatform). STRUCTURE-APPROVED, copy pending.
+- `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro, Notion), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
 - `weekly-priorities/`: one file per ISO week, linked to the work log of the same name.
 - `work-log/`: one file per ISO week; every change gets a timestamped entry.
 
@@ -35,7 +38,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - HubSpot: CRM. n8n: scheduling, reply handling, weekly report.
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
-- Miro: GTM system diagram (link in gtm-system.md once drawn). Notion: published copy of the docs (link here once published).
+- Miro: GTM system diagram (board link goes here and in gtm-system.md once drawn). Notion: published copy of the docs (link goes here once published). GitHub stays the source of truth.
 
 ## Skills
 `signal-matrix`, `campaign-strategy`, `build-workflow-spec`, `campaign-copy`, `miro-gtm-flowchart`, `build-clay`, `clay-build-plan`, `prompt-builder`, `campaign-contract`, `design-clay-table-json`, `import-clay-table`, `save-clay-schema`, `calculate-costs`, `workspace-cost-audit`, `export-tables`, `campaign-qa`, `crawl4ai`, `agent-browser`, `inbox-placement-test`.

@@ -1,0 +1,47 @@
+{
+  "title": "Adyen UK & Ireland: outbound GTM system (Unified Commerce)",
+  "subtitle": "Illustrative example built from public sources for a GTM engineering course. Not affiliated with Adyen. Source: context/docs/gtm-system.md",
+  "rows": [
+    {"title": "Find and qualify accounts", "direction": "ltr", "columns": ["1A", "1B", "1C", "1D", "1E", "1F"]},
+    {"title": "Route, find people, reach out", "direction": "rtl", "columns": ["2A", ["2B", "2C", "2D"], "2E", "2F", "2G"]},
+    {"title": "Replies, CRM and learning", "direction": "ltr", "columns": ["3A", ["3B", "3C", "3D", "3E"], "3F", "3G"]}
+  ],
+  "nodes": {
+    "1A": {"kind": "start", "title": "Context OS", "sub": "ICP, personas, signals, facts", "tools": ["claude_code", "github"]},
+    "1B": {"kind": "step", "title": "Buying signals", "sub": ["POS or ecommerce replatform job", "Payments role hire", "Hiring abroad", "New CFO or FD"], "tools": ["clay", "n8n"]},
+    "1C": {"kind": "step", "title": "Find companies", "sub": "Signal hit to company domain", "tools": ["clay"]},
+    "1D": {"kind": "step", "title": "Enrich", "sub": ["Locations, industry, HQ", "BuiltWith, Companies House"], "tools": ["clay"]},
+    "1E": {"kind": "decision", "title": "ICP fit?"},
+    "drop": {"kind": "exit", "title": "Drop", "sub": "Size only: watch list", "below": "1E"},
+    "1F": {"kind": "decision", "title": "In HubSpot?"},
+    "excl": {"kind": "exit", "title": "Exclude", "sub": "Customer, open deal or 90-day rest", "below": "1F"},
+    "2A": {"kind": "decision", "title": "Segment?"},
+    "2B": {"kind": "branch", "title": "A: Fashion", "sub": "One customer view, local methods"},
+    "2C": {"kind": "branch", "title": "B: Home, garden", "sub": "Tills, café and services in one"},
+    "2D": {"kind": "branch", "title": "C: F&B chains", "sub": "Speed and offline payments"},
+    "2E": {"kind": "step", "title": "Find people", "sub": ["Head of Payments", "else Head of Ecommerce", "else CTO, then CFO"], "tools": ["clay"]},
+    "2F": {"kind": "decision", "title": "Valid email?"},
+    "li": {"kind": "exit", "title": "LinkedIn only", "below": "2F", "tools": ["HeyReach"]},
+    "2G": {"kind": "step", "title": "Send sequence", "sub": "3 emails + 2 LinkedIn touches", "tools": ["plusvibe", "HeyReach"]},
+    "3A": {"kind": "decision", "title": "Reply type?"},
+    "3B": {"kind": "branch", "title": "Interested", "sub": "Deal + AE alert"},
+    "3C": {"kind": "branch", "title": "Later", "sub": "Task dated to their replatform"},
+    "3D": {"kind": "branch", "title": "Wrong person", "sub": "Add the right one at 2E"},
+    "3E": {"kind": "branch", "title": "Unsubscribe", "sub": "Suppress everywhere"},
+    "3F": {"kind": "step", "title": "HubSpot pipeline", "sub": "Every touch and outcome logged", "tools": ["hubspot"]},
+    "3G": {"kind": "start", "title": "Weekly review", "sub": "Reply and meeting rates by signal, segment, angle", "tools": ["n8n", "claude_code"], "align": "bottom"}
+  },
+  "edges": [
+    ["1A", "1B"], ["1B", "1C"], ["1C", "1D"], ["1D", "1E"],
+    ["1E", "1F", "Yes"], ["1E", "drop", "No"],
+    ["1F", "2A", "New"], ["1F", "excl", "Known"],
+    ["2A", "2B"], ["2A", "2C"], ["2A", "2D"],
+    ["2B", "2E"], ["2C", "2E"], ["2D", "2E"],
+    ["2E", "2F"], ["2F", "2G", "Yes"], ["2F", "li", "No"],
+    ["2G", "3A"], ["li", "3A"],
+    ["3A", "3B"], ["3A", "3C"], ["3A", "3D"], ["3A", "3E"],
+    ["3B", "3F"], ["3C", "3F"], ["3E", "3F"],
+    ["3F", "3G"]
+  ],
+  "loop": {"from": "3G", "to": "1A", "label": "Weekly loop: results update the Context OS"}
+}

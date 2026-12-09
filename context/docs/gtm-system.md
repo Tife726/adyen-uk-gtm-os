@@ -32,7 +32,7 @@ Tools: Claude Code + GitHub (Context OS), Clay (signals, enrichment, routing, pe
 
 ## Flowchart
 
-GitHub draws this automatically. A Miro version is planned (stretch step 13); its link goes here.
+GitHub draws this automatically. A Miro version is planned (stretch step 13); its link goes here. The Miro spec is ready in `diagrams/adyen-uk-gtm-system.json`.
 
 ```mermaid
 flowchart TD

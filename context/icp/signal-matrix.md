@@ -19,7 +19,7 @@ Inputs: `context/icp/icp.md`, `context/icp/personas.md`, `context/docs/research/
 | Segment | Target definition (filterable) | Example companies (named for illustration; fit and current provider NOT verified) | Champion angle (Head of Payments / Ecommerce) | CFO angle | CTO / IT angle | Priority |
 |---|---|---|---|---|---|---|
 | **A. Fashion and specialty retail** | UK/IE HQ, 10 to 1,000 stores, ecommerce site live, industry = retail apparel / specialty retail | FatFace, White Stuff, Seasalt Cornwall, Oliver Bonas, Hobbycraft | One customer view across stores and site; local methods for international shoppers | One acquirer instead of several; Interchange++ visibility | Integrates with their POS (Cegid, Aptos, Teamwork are partners) | **High.** END. Clothing is a UK proof point; strong international expansion signal |
-| **B. Home, garden and DIY** | UK/IE HQ, 10 to 1,000 stores, ecommerce live, industry = home/garden retail | Blue Diamond, Notcutts, Squire's, Hillier, Wickes | Retail + café + events on one platform | Fewer vendors to reconcile across retail and hospitality | Store refurbishments are the moment to change terminals | **High.** Dobbies is a direct UK proof point with this exact mixed model |
+| **B. Home, garden and DIY** | UK/IE HQ, 10 to 1,000 stores, ecommerce live, industry = home/garden retail | Blue Diamond (head office in Guernsey; UK trading entity Blue Diamond UK Ltd, so check it), Notcutts, Squire's, Hillier, Wickes | Retail + café + events on one platform | Fewer vendors to reconcile across retail and hospitality | Store refurbishments are the moment to change terminals | **High.** Dobbies is a direct UK proof point with this exact mixed model |
 | **C. Multi-site food & beverage** | UK/IE HQ, 10 to 1,000 sites, app or online ordering, industry = restaurants / food & beverage | LEON, itsu, Wasabi, GAIL's, Tortilla | Fast in-store checkout; app and store on one platform | Lower cost per transaction at high volume, low ticket | Uptime and offline payments (Store and Forward) | **Medium.** Starbucks UK and Joe & The Juice are proof, but small tickets make the fixed fee matter more (INFERRED) |
 | D. Vertical SaaS platforms (Adyen for Platforms) | UK SaaS selling to SMB merchants with payments in-product | Not researched for this matrix | n/a | n/a | n/a | Low for now. Separate motion; proof exists (yetipay, Epos Now, Access Group) |
 | E. Online-only (Digital) | Ecommerce only | Not researched | n/a | n/a | n/a | Out of scope (icp.md "Not a fit") |
@@ -75,7 +75,7 @@ Which one I trust least: **S4**. "First job in a new country" needs a second che
 
 | W # | Status | Workflow name | Mother intent | Segment | Persona | Channel |
 |---|---|---|---|---|---|---|
-| W1 | Planned | POS or ecommerce replatform | Companies using specific software (via job posts) | A, B, C | Champion → CTO | Email + LinkedIn |
+| W1 | Spec approved: output/campaigns/pos-replatform-uk/workflow-spec.md | POS or ecommerce replatform | Companies using specific software (via job posts) | A, B, C | Champion → CTO | Email + LinkedIn |
 | W2 | Planned | Hiring a payments role | Hiring specific roles | A, B, C | Champion | Email + LinkedIn |
 | W3 | Planned | International expansion | Hiring offshore | A | Champion | Email |
 | W4 | Planned | New finance leader | New leadership | A, B, C | CFO | Email |
