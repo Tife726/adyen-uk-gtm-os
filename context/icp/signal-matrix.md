@@ -80,3 +80,4 @@ Which one I trust least: **S4**. "First job in a new country" needs a second che
 | W3 | Planned | International expansion | Hiring offshore | A | Champion | Email |
 | W4 | Planned | New finance leader | New leadership | A, B, C | CFO | Email |
 | W5 | Planned | Loyalty push (Talon.One upsell) | Hiring specific roles | A, B | Champion | Email |
+| W6 | Built in Clay 2026-12-10: output/campaigns/new-leader-uk/workflow-spec.md (merges S3 and S5; covers W4) | New leader, first 6 months | New leadership | A, B, C | Champion, CFO, CTO | Email |

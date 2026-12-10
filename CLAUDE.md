@@ -19,7 +19,8 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - `knowledge-base/playbooks/`: method docs the skills read (signal matrix, workflow anatomy, copy rules, Clay).
 - `knowledge-base/learnings/`: what worked and what didn't. Write here after every weekly review.
 - `meetings/`: call notes, one file per meeting.
-- `output/campaigns/pos-replatform-uk/workflow-spec.md`: the target workflow (POS or ecommerce replatform). STRUCTURE-APPROVED, copy pending.
+- `output/campaigns/pos-replatform-uk/workflow-spec.md`: workflow W1 (POS or ecommerce replatform). STRUCTURE-APPROVED, copy pending, parked: 0 real replatforms in 30 days.
+- `output/campaigns/new-leader-uk/workflow-spec.md`: workflow W6 (new payments, digital, finance or technology leader, first 6 months), the Week 2 Clay build. STRUCTURE-APPROVED, angles waiting for sign-off. `clay-build/` holds the build guide, flow diagram (.png, .html, .json) and README with the Clay workbook link, funnel and spend.
 - `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro; the Notion prompt is dropped), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
 - `weekly-priorities/`: one file per ISO week, linked to the work log of the same name.
 - `work-log/`: one file per ISO week; every change gets a timestamped entry.
@@ -34,7 +35,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 
 ## Tools
 - Claude Code + GitHub: where the Context OS lives; GitHub is the source of truth: https://github.com/Tife726/adyen-uk-gtm-os (public).
-- Clay: signals, enrichment, ICP check, people, email waterfall.
+- Clay: signals, enrichment, ICP check, people, email waterfall. Workspace "Tife's Workspace"; Week 2 workbook linked in `output/campaigns/new-leader-uk/clay-build/README.md`. Leads stay in Clay, never in this repo.
 - treg (CLI): paid data lookups. Check the price before every call.
 - HubSpot: CRM. n8n: scheduling, reply handling, weekly report.
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).

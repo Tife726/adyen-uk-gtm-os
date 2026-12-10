@@ -1,0 +1,30 @@
+{
+  "title": "How the Adyen new-leader workflow moves through Clay",
+  "subtitle": "Each row is a table. Follow the numbers left to right. Paid steps only run on rows that passed every step before them.",
+  "lanes": [
+    {"id": "excl", "name": "Exclusions", "note": "you upload it\n(41 companies)", "dashed": true},
+    {"id": "nl", "name": "New Leaders", "note": "one row per person.\nThe main table.", "main": true},
+    {"id": "co", "name": "Companies", "note": "one row per company"}
+  ],
+  "steps": [
+    {"id": "x", "n": "0", "lane": "excl", "col": 2, "title": "Never contact", "text": "Adyen itself, its UK customers and payment competitors, keyed on domain", "cost": null},
+    {"id": "s1", "n": "1", "lane": "nl", "col": 1, "title": "Find new leaders", "text": "People search: UK/IE, 21 titles, started in the last 6 months, retail and F&B, 201 to 10,000 staff", "cost": "free"},
+    {"id": "s2", "n": "2", "lane": "nl", "col": 2, "title": "Free person checks", "text": "Persona group, recent start, not excluded, has a domain", "cost": "free"},
+    {"id": "s3", "n": "3", "lane": "co", "col": 3, "title": "Send each company once", "text": "Deduped on domain, so you enrich per company, not per person", "cost": "free"},
+    {"id": "s4", "n": "4", "lane": "co", "col": 4, "title": "Enrich and judge company", "text": "HQ, size, then stores + online + segment (AI, Claygent if unclear)", "cost": "paid"},
+    {"id": "s5", "n": "5", "lane": "nl", "col": 5, "title": "Check the person", "text": "Company facts back on domain. Enrich Person: joined from outside? still there?", "cost": "paid"},
+    {"id": "s6", "n": "6", "lane": "nl", "col": 6, "title": "Route to a cell", "text": "Digital, Finance or Technology x segment A, B, C. Ready to Contact?", "cost": "free", "highlight": true},
+    {"id": "s7", "n": "7", "lane": "nl", "col": 7, "title": "Find the work email", "text": "4-provider waterfall, strict validation, Ready rows only", "cost": "paid"},
+    {"id": "s8", "n": "8", "lane": "nl", "col": 8, "title": "Gate and draft", "text": "Email on company domain, Send Ready?, Email 1 draft, views. Nothing sent", "cost": "free"}
+  ],
+  "arrows": [
+    {"from": "s1", "to": "s2"},
+    {"from": "x", "to": "s2", "label": "checked against", "dashed": true},
+    {"from": "s2", "to": "s3"},
+    {"from": "s3", "to": "s4"},
+    {"from": "s4", "to": "s5", "label": "company facts go back\nto each person"},
+    {"from": "s5", "to": "s6"},
+    {"from": "s6", "to": "s7"},
+    {"from": "s7", "to": "s8"}
+  ]
+}

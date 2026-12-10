@@ -66,3 +66,9 @@ Open the ICP and signal-matrix pages afterwards to check the tables came across.
 > Update work-log/2026-W50.md with everything done today, mark each item in weekly-priorities/2026-W50.md done or not, and add what's next. Make sure CLAUDE.md lists every file and tool. Then run the brief's "What done looks like" checklist against this repo, one line per item with pass or fail, and fix anything that fails. Show me what's about to be committed, then commit everything with a clear message and push. Finally show me the commit history.
 
 Then add the repo link to your Build Log.
+
+## 9. Week 2: check and push the Clay build files
+
+Claude wrote the Week 2 files straight into this folder on 2026-12-10 (the Clay build itself is done in Clay). Paste:
+
+> Week 2 files were added outside this session: output/campaigns/new-leader-uk/ (workflow-spec.md and clay-build/ with the guide, flow diagram .png/.html/.json and README.md), plus edits to CLAUDE.md, context/icp/signal-matrix.md, weekly-priorities/2026-W50.md, work-log/2026-W50.md and tools/claude-code-prompts.md. Before committing: run git status and git diff --stat; confirm no CSV, XLSX, .env, .treg/ or settings.local.json is staged; grep the new files for "@" and confirm the only email address is the made-up example in the guide; grep for em dashes (expect 0 in the new files). Open the clay-build README and check the Clay link is there. Then commit everything with the message "Week 2: Clay build for the new-leader workflow (spec, build guide, flow diagram, README with funnel and spend)" and push. Show me the commit and add its hash to the 2026-12-10 entries in work-log/2026-W50.md, then commit and push that too.
