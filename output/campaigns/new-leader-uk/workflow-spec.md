@@ -52,8 +52,8 @@ Branch coverage: every cell has first name, company name and a proof line (segme
 ## 6. Variables contract [ENGINE]
 | Variable | Source field (Clay) | Exists in branches |
 |---|---|---|
-| `{{first_name}}` | New Leaders: First Name (People search) | all |
-| `{{company_name}}` | New Leaders: Company (People search) | all |
+| `{{first_name}}` | New Leaders: First Name (clean), from First Name (People search) | all |
+| `{{company_name}}` | New Leaders: Company (short), cleaned from Company (People search) | all |
 | `{{cell}}` | New Leaders: Cell | all |
 | `{{proof_line}}` | Segment Letter from Companies, read back by the Company Facts lookup | all |
 | `{{previous_company}}` | New Leaders: Previous Company; internal only, not used in copy | most (blank when work history is empty) |
@@ -67,7 +67,7 @@ Weekly run on new starters (the 6-month window rolls forward). Email only for th
 - Hotel groups with restaurants (several came through the Hospitality industry) mostly failed signal 3; consider dropping Hospitality from the search.
 
 ## 9. Copy (approved 2026-12-10)
-Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no "congrats", no "I saw / noticed", lowercase subjects, under 120 words (bodies run 45 to 67), one question as the CTA, each follow-up adds something new. Built in Clay as formulas on New Leaders (`Email 1 Subject` to `Email 3 Body`), blank unless `Ready to Contact?` is true. `{Hi|Hey}` is spintax for the sequencer. The sender signature comes from the sequencer. Every claim is sourced: Interchange++ and Store and Forward (`company.md`), PSR card-fee transparency (`market.md`), customer facts (`customers.md`).
+Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no "congrats", no "I saw / noticed", lowercase subjects, under 120 words (bodies run 45 to 67), one question as the CTA, each follow-up adds something new. Built in Clay as formulas on New Leaders (`Email 1 Subject` to `Email 3 Body`), blank unless `Ready to Contact?` is true. Clay writes the greeting as plain "Hi"; the `{Hi|Hey}` spintax goes in the sequencer template, not in Clay. Clay uses clean helpers for names: `First Name (clean)` and `Company (short)` (drops Ltd, Limited, plc, LLP, Inc and a UK or Ireland suffix). The sender signature comes from the sequencer. Every claim is sourced: Interchange++ and Store and Forward (`company.md`), PSR card-fee transparency (`market.md`), customer facts (`customers.md`).
 
 **Email 1, day 0.** Subject by cell: Digital `store and online payments` · Finance `card fees at {{company_name}}` · Technology `payment integrations`.
 

@@ -1,6 +1,9 @@
 # Clay build: New Leader UK & IE (6 months)
 
 **Workbook:** [Adyen · New Leader UK & IE (6 months) · Week 2 build](https://app.clay.com/workspaces/1479069/workbooks/wb_0tptiqz7M72JNZRZfdQ) (private to the workspace)
+**Shareable link for faculty (setup only, no rows):** https://app.clay.com/shared-workbook/share_0tptv72NBEkoCy2wkkg (Share as template; the free plan has no view-access Share button)
+
+**Funnel in one line:** 98 found in the free search · 104 imported (UK 99, IE 5) · 76 passed person checks · 46 passed person and company checks · 25 Ready to Contact · 19 verified emails found (6 recorded not found) · 17 Send Ready · 72.5 Data Credits + 239 Actions spent.
 **Spec:** [`../workflow-spec.md`](../workflow-spec.md) · **Guide:** [`new-leader-uk-clay-build-guide.md`](new-leader-uk-clay-build-guide.md) · **Diagram:** [`new-leader-uk-clay-flow.png`](new-leader-uk-clay-flow.png) (source `.json`, `.html`)
 **Built:** 2026-12-10, Week 2 of the Treford GTM Engineering Bootcamp. Nothing was sent; no sequencer is connected.
 

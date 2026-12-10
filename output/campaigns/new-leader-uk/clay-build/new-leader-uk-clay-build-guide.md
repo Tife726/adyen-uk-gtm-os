@@ -218,7 +218,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 4. **Run condition:** `{{HQ UK or IE?}} === true && {{Size OK?}} === true`
 5. Run on **3 rows you can judge yourself**: a food chain you know has shops and online ordering, a fashion brand with stores, and a food manufacturer (should be no / no / other). Fix the prompt and re-run the same rows if any answer is wrong. Then the rest.
 
-**What `unclear` means:** not a fail yet. If the company is in segment A, B or C and stores or online is unclear, Claygent checks the website (4.4). If it is still unclear after that, the company does not pass and its people are **held**, never sent.
+**What `unclear` means** (also written in the column's description in Clay): not a fail yet. If the company is in segment A, B or C and stores or online is unclear, Claygent checks the website (4.4). If it is still unclear after that, the company does not pass and its people are **held**, never sent.
 **Check:** ours: 31 clear yes/yes in A to C; 12 sent to Claygent; the rest no or other. **Cost:** 0.1 Data Credits + 1 Action per company (70: 7 DC + 70 Actions).
 
 ### 4.4 Claygent fallback (paid, only on unclear)
@@ -291,10 +291,10 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 #### `Cell`: which cell this row belongs to (routes on Persona Group and Company Segment)
 
-- **Plain English:** *"If Persona Group and Company Segment are both filled: Cell 1 Digital, Cell 2 Finance or Cell 3 Technology from Persona Group, then the segment letter. Otherwise blank."*
+- **Plain English:** *"If Persona Group and Company Segment are filled and Company ICP Pass? is true: Cell 1 Digital, Cell 2 Finance or Cell 3 Technology from Persona Group, then the segment letter. Otherwise No cell with the reason, so every row has a value."*
 - **Formula:**
 ```javascript
-{{Persona Group}} && {{Company Segment}} ? ({"digital":"Cell 1 Digital","finance":"Cell 2 Finance","technology":"Cell 3 Technology"})[{{Persona Group}}] + " · Segment " + {{Company Segment}} : ""
+{{Persona Group}} && {{Company Segment}} && {{Company ICP Pass?}} === true ? ({"digital":"Cell 1 Digital","finance":"Cell 2 Finance","technology":"Cell 3 Technology"})[{{Persona Group}}] + " · Segment " + {{Company Segment}} : {{Pass Person Gates?}} !== true ? "No cell: failed person checks" : "No cell: company not in ICP"
 ```
 
 #### `Ready to Contact?`: the gate for the paid email search
@@ -302,9 +302,9 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 - **Plain English:** *"True only if Pass Person Gates?, Company ICP Pass?, Joined From Outside? and Still Employed? are all true and Cell is set."*
 - **Formula:**
 ```javascript
-{{Pass Person Gates?}} === true && {{Company ICP Pass?}} === true && {{Joined From Outside?}} === true && {{Still Employed?}} === true && !!{{Cell}}
+{{Pass Person Gates?}} === true && {{Company ICP Pass?}} === true && {{Joined From Outside?}} === true && {{Still Employed?}} === true && String({{Cell}} || "").startsWith("Cell")
 ```
-- **Check:** ours: 25 Ready (Digital 10, Finance 13, Technology 2).
+- **Check:** ours: every row has a value (46 in a cell, 28 "No cell: failed person checks", 30 "No cell: company not in ICP"); 25 Ready (Digital 10, Finance 13, Technology 2).
 - **Cost:** free.
 
 Add two plain text columns now: `Human Decision` (type `drop` to drop a row) and `Human Note`.
@@ -339,10 +339,10 @@ Add two plain text columns now: `Human Decision` (type `drop` to drop a row) and
 The full copy and its rules are in spec section 9. Six formula columns, each blank unless `Ready to Contact?` is true: `Email 1 Subject`, `Email 1 Body`, `Email 2 Subject`, `Email 2 Body`, `Email 3 Subject`, `Email 3 Body`. Each one picks its lines from a small lookup on `Persona Group` (the cell) and, for Email 2, `Company Segment` (the customer story), for example:
 
 ```javascript
-{{Ready to Contact?}} !== true ? "" : "{Hi|Hey} " + {{First Name}} + ",\n\n" + ({"A":"One example that may be close to home: END. Clothing ...","B":"... Dobbies ...","C":"... Starbucks ..."})[{{Company Segment}}] + "\n\n" + ({"digital":"...","finance":"...","technology":"..."})[{{Persona Group}}] + "\n\nWould it help to see how they set it up?"
+{{Ready to Contact?}} !== true ? "" : "Hi " + {{First Name (clean)}} + ",\n\n" + ({"A":"One example that may be close to home: END. Clothing ...","B":"... Dobbies ...","C":"... Starbucks ..."})[{{Company Segment}}] + "\n\n" + ({"digital":"...","finance":"...","technology":"..."})[{{Persona Group}}] + "\n\nWould it help to see how they set it up?"
 ```
 
-Paste the line text from spec section 9 word for word. `{Hi|Hey}` stays as spintax for the sequencer to resolve.
+Paste the line text from spec section 9 word for word. Greetings are plain "Hi" in Clay; the `{Hi|Hey}` spintax goes in the sequencer template. First add two helper formulas: `First Name (clean)` (first word of First Name, capital first letter) and `Company (short)` (Company without Ltd, Limited, plc, LLP, Inc or a UK / Ireland suffix), and use them in every email line.
 
 **Check:** read one full sequence per cell aloud; no "undefined", no blank line; scan every Send Ready row against `copy-bans.yaml`. Ours: 17 of 17 pass, bodies 45 to 67 words. **Cost:** free.
 
