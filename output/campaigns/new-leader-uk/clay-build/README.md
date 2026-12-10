@@ -1,58 +1,62 @@
 # Clay build: New Leader UK & IE (6 months)
 
-**Workbook:** [Adyen · New Leader UK & IE (6 months) · Week 2 build](https://app.clay.com/workspaces/1479069/workbooks/wb_0tptiqz7M72JNZRZfdQ) (private to the workspace)
-**Shareable link for faculty (setup only, no rows):** https://app.clay.com/shared-workbook/share_0tptv72NBEkoCy2wkkg (Share as template; the free plan has no view-access Share button)
+Workbook: [Adyen · New Leader UK & IE (6 months) · Week 2 build](https://app.clay.com/workspaces/1479069/workbooks/wb_0tptiqz7M72JNZRZfdQ) (only opens in my workspace)
+Link for faculty (template, setup only, no rows): https://app.clay.com/shared-workbook/share_0tptv72NBEkoCy2wkkg. The free plan doesn't have a view only share so I used Share as template.
 
-**Funnel in one line:** 98 found in the free search · 104 imported (UK 99, IE 5) · 76 passed person checks · 46 passed person and company checks · 25 Ready to Contact · 19 verified emails found (6 recorded not found) · 17 Send Ready · 72.5 Data Credits + 239 Actions spent.
-**Spec:** [`../workflow-spec.md`](../workflow-spec.md) · **Guide:** [`new-leader-uk-clay-build-guide.md`](new-leader-uk-clay-build-guide.md) · **Diagram:** [`new-leader-uk-clay-flow.png`](new-leader-uk-clay-flow.png) (source `.json`, `.html`)
-**Built:** 2026-12-10, Week 2 of the Treford GTM Engineering Bootcamp. Nothing was sent; no sequencer is connected.
+Funnel: 98 found in the free search, 104 imported (UK 99, IE 5), 76 passed the person checks, 46 passed person + company, 25 ready to contact, 19 verified emails (6 not found), 17 send ready. Spent 72.5 Data Credits + 239 Actions.
 
-No lead data lives in this repo: no CSVs, names or emails. The Exclusions CSV and every person stay in Clay.
+Spec: [../workflow-spec.md](../workflow-spec.md), build guide: [new-leader-uk-clay-build-guide.md](new-leader-uk-clay-build-guide.md), diagram: [new-leader-uk-clay-flow.png](new-leader-uk-clay-flow.png)
 
-![How the Adyen new-leader workflow moves through Clay](new-leader-uk-clay-flow.png)
+Nothing has been sent, no sequencer connected yet. No lead data in the repo, the exclusions CSV and all the people stay in Clay.
+
+![Clay flow](new-leader-uk-clay-flow.png)
 
 ## Tables
-| Table | Rows | Key | Auto-run |
+
+| Table | Rows | Dedupe on | Auto-run |
 |---|---|---|---|
-| New Leaders | 104 | LinkedIn Profile (dedupe, keep oldest) | off |
-| Companies | 70 | Company Domain (dedupe, keep oldest) | off |
+| New Leaders | 104 | LinkedIn Profile | off |
+| Companies | 70 | Company Domain | off |
 | Exclusions | 41 | Domain | off |
 
 ## Funnel
-| Step | Rows in | Rows out | Note |
+
+| Step | In | Out | Notes |
 |---|---|---|---|
-| Free People search (count before import) | | 98 | count moves as profiles change; a later preview showed about 80 to 85 |
-| Imported (25 first, then the rest, 3 per company, deduped) | | 104 | |
-| Title OK (persona group set) | 104 | 76 | digital 29, finance 38, technology 9 |
-| Recent start (≤ 6 months) | 104 | 104 | search already filtered it |
-| Not excluded, has domain | 76 | 76 | 0 excluded |
-| Unique companies sent to Companies | 76 people | 70 | |
-| HQ UK/IE and size 201 to 10,000 | 70 | 70 | |
-| Stores + online + segment A to C (AI, then Claygent on 12 unclear) | 70 | 42 | A 19, B 9, C 14; 1 still unclear, held |
-| People at passing companies | 76 | 46 | digital 19, finance 23, technology 4 |
-| Enrich Person: joined from outside AND still employed → Ready to Contact? | 46 | 25 | 20 internal moves or no history held, 1 has left |
-| Work email found and validated (strict) | 25 | 19 | 6 recorded as not found |
-| Email on the company's own domain → Send Ready? | 19 | 17 | 2 held for review |
+| Free People search | | 98 | this number moves around, I saw 80-85 on a later preview |
+| Imported (25 first, then the rest, 3 per company) | | 104 | |
+| Title OK | 104 | 76 | digital 29, finance 38, tech 9 |
+| Started in the last 6 months | 104 | 104 | the search already filtered this |
+| Not excluded + has a domain | 76 | 76 | nobody excluded |
+| Unique companies | 76 people | 70 | |
+| HQ UK/IE + 201-10,000 staff | 70 | 70 | |
+| Stores + online + segment A-C (AI, then Claygent on 12 unclear) | 70 | 42 | A 19, B 9, C 14, 1 still unclear so held |
+| People at companies that passed | 76 | 46 | digital 19, finance 23, tech 4 |
+| Joined from another company and still there | 46 | 25 | 20 were internal moves or had no history, 1 already left |
+| Work email found + validated | 25 | 19 | 6 not found |
+| Email on their own company domain | 19 | 17 | 2 held |
 
-Views: **Ready to send** 17 · **Held** 29 · **Dropped** 58 (104 in total, each row in exactly one).
-Cells among the 25 Ready: Cell 1 Digital 10, Cell 2 Finance 13, Cell 3 Technology 2. Segments: A 11, B 5, C 9.
+Views: Ready to send 17, Held 29, Dropped 58 (104 total, every row is in one of them).
+The 25 ready: Digital 10, Finance 13, Tech 2. Segments A 11, B 5, C 9.
 
-## Spend (Data Credits / Actions)
-Measured from the workspace balance before and after each step. Cap agreed in chat: 300 DC / 600 Actions.
+## Spend
 
-| Step | Rows run | Proven on | Data Credits | Actions |
+I checked the workspace balance before and after each step. My cap was 300 DC / 600 Actions.
+
+| Step | Rows | Tested on first | DC | Actions |
 |---|---|---|---|---|
-| Search, formulas, lookups, Send table data, views | all | | 0 | 0 |
-| Enrich Company | 70 | 1 row | 35.0 | 70 |
-| Use AI: stores, online, segment | 70 | 3 rows | 7.0 | 70 |
-| Claygent fallback (unclear only) | 12 | 3 rows | 1.3 | 12 |
-| Enrich Person | 46 | 1 row | 21.4 | 43 |
-| Work Email waterfall (4 providers) + LeadMagic validation | 25 | 1 row, then 2 | 7.8 | 44 |
-| **Total** | | | **72.5** | **239** |
+| Search, formulas, lookups, views | all | | 0 | 0 |
+| Enrich Company | 70 | 1 | 35 | 70 |
+| Use AI (stores, online, segment) | 70 | 3 | 7 | 70 |
+| Claygent (only the unclear ones) | 12 | 3 | 1.3 | 12 |
+| Enrich Person | 46 | 1 | 21.4 | 43 |
+| Email waterfall + validation | 25 | 1, then 2 | 7.8 | 44 |
+| Total | | | 72.5 | 239 |
 
-Cost per Send Ready row: about 4.3 DC + 14 Actions.
+Roughly 4.3 DC + 14 Actions per send ready person.
 
-## Checks that caught something
-- The first Enrich Person row was an internal promotion, which the search alone counts as a new leader. 20 of 46 were held for this or for an empty history.
-- Claygent turned 11 of 12 unclear AI answers into clear ones, with a store-finder or shop page as evidence.
-- Email 1 copy was corrected before saving: the Starbucks UK story on file covers in-store terminals only, so its proof line says in-store only; two unsourced claims were removed.
+## Things the checks caught
+
+- The first Enrich Person row was someone promoted internally. The search counts that as a new leader, it isn't. 20 of the 46 were held for this or an empty history.
+- Claygent sorted 11 of the 12 the AI couldn't decide on, using their store finder or shop pages.
+- My Email 1 proof line for Starbucks UK said stores and online, but what I have only covers their in-store terminals. Fixed it and took out two other claims I couldn't source.

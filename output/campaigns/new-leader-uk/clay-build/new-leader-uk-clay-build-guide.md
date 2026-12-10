@@ -22,7 +22,7 @@ This guide was written from the live build (`README.md` in this folder has the w
 - [Part 6. Check the person (did they join from outside?)](#part-6-check-the-person)
 - [Part 7. Route each person to a cell](#part-7-route-each-person-to-a-cell)
 - [Part 8. Find and verify the work email](#part-8-find-and-verify-the-work-email)
-- [Part 9. Send gate, human review and Email 1 draft](#part-9-send-gate-human-review-and-email-1-draft)
+- [Part 9. Send gate, manual checks and Email 1 draft](#part-9-send-gate-manual-checks-and-email-1-draft)
 - [Part 10. Tidy up and views for the operator](#part-10-tidy-up-and-views)
 - [Part 11. Sequencer (build it, don't run it)](#part-11-sequencer)
 - [What it costs](#what-it-costs)
@@ -78,7 +78,7 @@ What a finished row in **New Leaders** looks like, reading left to right (made-u
 
 ## Before you start
 
-- [ ] Clay workspace open; note the Data Credits and Actions balance (Settings → Plans & billing, or the credit counter top right). This build used about 73 Data Credits and 239 Actions; set yourself a cap before you start (ours: 300 / 600).
+- [ ] Clay workspace open; note the Data Credits and Actions balance (Settings > Plans & billing, or the credit counter top right). This build used about 73 Data Credits and 239 Actions; set yourself a cap before you start (ours: 300 / 600).
 - [ ] No email-provider keys needed: Clay's own accounts are used and charged in Data Credits.
 - [ ] The spec is open next to you. Sections 2 (who's in and out), 3 (search filters), 4 (signals), 5 (cells) and 6 (variables) are what you build.
 - [ ] The Exclusions CSV is ready (Part 1).
@@ -90,7 +90,7 @@ What a finished row in **New Leaders** looks like, reading left to right (made-u
 
 **Why:** one place for everything in this campaign.
 
-1. In Clay, **+ New** → **Workbook**. Put it in a folder `Adyen` → `WF1 - New Leaders UK & IE`.
+1. In Clay, **+ New** > **Workbook**. Put it in a folder `Adyen` > `WF1 - New Leaders UK & IE`.
 2. Name: `Adyen · New Leader UK & IE (6 months) · Week 2 build`.
 3. Description: *"Signal: payments, digital, finance or technology leaders at UK/IE retailers and F&B chains with stores and online, who joined from another company in the last 6 months. Spec: adyen-uk-gtm-os/output/campaigns/new-leader-uk/workflow-spec.md. 3 cells, nothing sent from Clay."*
 
@@ -113,9 +113,9 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 ### 1.2 Import it
 
-1. In the workbook: **+ Add** → **Import CSV** → pick the file. Name the table `Exclusions`.
-2. Click the **Domain** column header → **Edit column** → type **URL**.
-3. Table settings (⚙ bottom right) → **Auto-update** off.
+1. In the workbook: **+ Add** > **Import CSV** > pick the file. Name the table `Exclusions`.
+2. Click the **Domain** column header > **Edit column** > type **URL**.
+3. Table settings (⚙ bottom right) > **Auto-update** off.
 
 **Check:** 41 rows; the Type column only holds `self`, `customer`, `competitor`. **Cost:** free.
 
@@ -125,7 +125,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 **Why:** spec section 3. The trigger is a person starting a new job, so the search is the source.
 
-1. **+ Add** → **Find people** (Clay People search). Filters, from spec section 3:
+1. **+ Add** > **Find people** (Clay People search). Filters, from spec section 3:
    - **Person country:** United Kingdom, Ireland.
    - **Job title** (any of, add them one at a time and wait a second between each, or Clay merges two tags into one): the 21 titles in spec section 3.
    - **Job title excludes:** Assistant, Analyst, Coordinator, Intern, Trainee, Accountant, Store, Area, Recruit, Fractional.
@@ -136,7 +136,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
    - **Limit per company:** 3.
 2. Read the count Clay shows before importing and write it in the work log (ours: 98, later about 80 to 85 on a second preview; the number moves as profiles change).
 3. Import **25** first. Name the table `New Leaders`.
-4. Table settings → **Auto-update** off. **Dedupe** on `LinkedIn Profile`, keep the oldest.
+4. Table settings > **Auto-update** off. **Dedupe** on `LinkedIn Profile`, keep the oldest.
 5. Clay hides most of the search result inside the source column. Make it visible with formula columns (Part 3 starts with them).
 6. After Parts 3 to 6 check out on the 25, use **Add new results** to bring in the rest (ours: 104 rows after dedupe).
 
@@ -165,7 +165,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 ```javascript
 (t => (!t || /\b(interim|deputy|assistant|associate|recruit\w*)\b/.test(t) || /digital marketing|insight|analytics|digital transformation|it service|service management|support|infrastructure|security|finance -|finance systems|reporting|revenue|corporate functions|commercial finance|fp&a|\btax\b|treasury/.test(t)) ? "" : /\b(payments?|e-?commerce|omni-?channel|digital)\b/.test(t) ? "digital" : /\b(cfo|chief financial officer|finance director|head of finance)\b/.test(t) ? "finance" : /\b(cto|chief technology officer|it director|head of it|retail systems)\b/.test(t) ? "technology" : "")(String({{Job Title}} || "").toLowerCase())
 ```
-- **Check:** "Head of Ecommerce" → digital; "Group Finance Director" → finance; "Head of IT Service Management" → blank; "Interim CFO" → blank.
+- **Check:** "Head of Ecommerce" > digital; "Group Finance Director" > finance; "Head of IT Service Management" > blank; "Interim CFO" > blank.
 
 ### 3.3 The other gates
 
@@ -174,7 +174,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 | `Days in Role` (number) | Days since Start Date (month-only dates count from the 1st) | `(s => !s ? null : Math.floor((Date.now() - new Date(s.length === 7 ? s + "-01" : s).getTime()) / 86400000))(String({{Start Date}} \|\| ""))` |
 | `Title OK?` | True if Persona Group is not blank | `!!{{Persona Group}}` |
 | `Recent Start?` | True if the start month is within the last 6 calendar months | months between the start month and this month ≤ 6 (built as a month difference on `Start Date`) |
-| `Exclusion Match` (lookup) | Look up Company Domain in Exclusions → Domain | **+ Add column** → **Lookup single row in other table**: table `Exclusions`, column `Domain`, operator equals, value `{{Company Domain}}`. Run condition: none (free) |
+| `Exclusion Match` (lookup) | Look up Company Domain in Exclusions > Domain | **+ Add column** > **Lookup single row in other table**: table `Exclusions`, column `Domain`, operator equals, value `{{Company Domain}}`. Run condition: none (free) |
 | `Excluded?` | True if the lookup found a record | `!!{{Exclusion Match}}?.record` |
 | `Pass Person Gates?` | True if Title OK, Recent Start, not Excluded and the domain is filled | `{{Title OK?}} === true && {{Recent Start?}} === true && {{Excluded?}} !== true && !!{{Company Domain}}` |
 
@@ -189,15 +189,15 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 ### 4.1 Send each company once
 
-1. **+ Add** → **Table** → name it `Companies`. Settings: Auto-update off; dedupe on `Company Domain`, keep oldest.
-2. In New Leaders: **+ Add column** → **Send table data** → table `Companies`. Send `Company Domain`, `Company` (as Company Name) and `Company LinkedIn URL`.
+1. **+ Add** > **Table** > name it `Companies`. Settings: Auto-update off; dedupe on `Company Domain`, keep oldest.
+2. In New Leaders: **+ Add column** > **Send table data** > table `Companies`. Send `Company Domain`, `Company` (as Company Name) and `Company LinkedIn URL`.
 3. **Run condition:** `{{Pass Person Gates?}} === true`. Run it on all rows (free).
 
-**Check:** Companies has one row per unique domain among passing people (ours: 76 people → 70 companies). **Cost:** free.
+**Check:** Companies has one row per unique domain among passing people (ours: 76 people > 70 companies). **Cost:** free.
 
 ### 4.2 Enrich Company (paid)
 
-1. **+ Add column** → **Enrich Company** (Clay). Input: `Company LinkedIn URL`. **Run condition:** `!!{{Company LinkedIn URL}}`.
+1. **+ Add column** > **Enrich Company** (Clay). Input: `Company LinkedIn URL`. **Run condition:** `!!{{Company LinkedIn URL}}`.
 2. Run on **1 row**. Check HQ country, size band and industry against the company's LinkedIn page.
 3. Run on the rest.
 4. Pull the fields out as formulas: `Country Code` = `{{Enrich Company}}?.country || ""`, `Employees` = `{{Enrich Company}}?.employee_count ?? null`, `Size Band` = `{{Enrich Company}}?.size || ""`, `Industry`, `Description`, `Website` the same way.
@@ -207,7 +207,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 ### 4.3 Stores, online and segment (Use AI, signal 3)
 
-1. **+ Add column** → **Use AI**. Model: the default Clay-managed model (we used GPT 6 Luna).
+1. **+ Add column** > **Use AI**. Model: the default Clay-managed model (we used GPT 6 Luna).
 2. Prompt (paste, then turn each `[Column]` into a column chip):
    > *You classify one company for an Adyen Unified Commerce campaign aimed at UK and Irish retailers and food and beverage chains that sell in physical locations and online. Company: [Company Name] Domain: [Company Domain] LinkedIn industry: [Industry] Website: [Website] Description: [Description]. Answer only from the description and what you reliably know about this specific company. If you are not sure, answer unclear. Do not guess. has_stores: yes if the company runs its own physical shops, stores, restaurants, cafes, bakeries, pubs, bars or garden centres open to consumers. no if it sells only online, only wholesale or business to business, or only runs hotels. unclear if you cannot tell. sells_online: yes if consumers can buy from it on its own website or app (ecommerce, click and collect or online food ordering). no if not. unclear if you cannot tell. segment: fashion_specialty (clothing, footwear, beauty, fragrance, jewellery, gifts, hobby, electricals, vaping or other specialty retail), home_garden_diy (homeware, furniture, bedding, garden centres, DIY, farm and rural retail), food_beverage (restaurants, cafes, bakeries, pubs, bars, quick service food), other (hotels, manufacturers, wholesalers, B2B services, anything else), or unclear. evidence: one short sentence naming the words in the description or the fact you based the answers on.*
 3. Output format: **JSON**, exactly these fields:
@@ -223,7 +223,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 ### 4.4 Claygent fallback (paid, only on unclear)
 
-1. **+ Add column** → **Claygent** (Use AI with web browsing). Same JSON fields. Prompt: check the company's own website (home page, store or restaurant finder, locations page, online shop or ordering page). Ordering only through Deliveroo, Just Eat or Uber Eats counts as no for sells_online. Evidence must include the page URL used.
+1. **+ Add column** > **Claygent** (Use AI with web browsing). Same JSON fields. Prompt: check the company's own website (home page, store or restaurant finder, locations page, online shop or ordering page). Ordering only through Deliveroo, Just Eat or Uber Eats counts as no for sells_online. Evidence must include the page URL used.
 2. **Run condition:** HQ and Size OK, AI segment is fashion_specialty, home_garden_diy or food_beverage, AND (AI has_stores is unclear OR AI sells_online is unclear).
 3. Prove on **3 rows**, then the rest.
 
@@ -248,7 +248,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 **Why:** routing (Part 7) and the email lines need company facts on the person's row. One lookup, then one formula per fact.
 
-1. In New Leaders: **+ Add column** → **Lookup single row in other table**: table `Companies`, column `Company Domain`, equals `{{Company Domain}}`. Name it `Company Facts`. Run condition: `{{Pass Person Gates?}} === true`. Free.
+1. In New Leaders: **+ Add column** > **Lookup single row in other table**: table `Companies`, column `Company Domain`, equals `{{Company Domain}}`. Name it `Company Facts`. Run condition: `{{Pass Person Gates?}} === true`. Free.
 2. One formula per fact:
 
 | Column | Formula |
@@ -267,7 +267,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 
 **Why:** spec signal 1. The search only says the role is new. Enrich Person shows whether they came from another company or were promoted internally.
 
-1. **+ Add column** → **Enrich Person** (Clay). Input: `LinkedIn Profile`.
+1. **+ Add column** > **Enrich Person** (Clay). Input: `LinkedIn Profile`.
 2. **Run condition:** `{{Pass Person Gates?}} === true && {{Company ICP Pass?}} === true`
 3. Run on **1 row** and read the work history. Our first row was an internal promotion (financial controller to head of finance at the same company), which is exactly the case the check must catch.
 4. Then the rest.
@@ -278,7 +278,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 | `Previous Company` | Most recent past employer that is not the current company (internal moves skipped) | `(e => (c => (e.filter(x => !x.is_current && x.company && x.company !== c)[0] \|\| {}).company \|\| "")(((e.filter(x => x.is_current)[0]) \|\| e[0] \|\| {}).company))({{Enrich Person}}?.experience \|\| [])` |
 | `Joined From Outside?` | True if the role just before the current one was at a different company | `(e => (c => !!c && !!e.filter(x => !x.is_current)[0] && e.filter(x => !x.is_current)[0].company !== c)(((e.filter(x => x.is_current)[0]) \|\| e[0] \|\| {}).company))({{Enrich Person}}?.experience \|\| [])` |
 | `Still Employed?` | True if there is a current role with no end date at this company (matched on name or company LinkedIn URL) | `some()` over `experience`: `is_current && !end_date` and company name or URL equals this row's company |
-| `Previous Co. in Exclusions` (lookup) | Look up Previous Company in Exclusions → Company Name. Run only if Previous Company is filled | free lookup |
+| `Previous Co. in Exclusions` (lookup) | Look up Previous Company in Exclusions > Company Name. Run only if Previous Company is filled | free lookup |
 | `Champion Move?` | True if the previous company is an Adyen customer | `{{Previous Co. in Exclusions}}?.record?.["Type"] === "customer"` |
 
 **Check:** ours: 46 enriched (3 with no data), 26 joined from outside, 41 still employed, 25 both. Every held row we read was right: internal promotions, empty histories and one leader who had already left. **Cost:** 0.5 Data Credits + 1 Action per person found (46: 21.4 DC + 43 Actions).
@@ -307,7 +307,7 @@ Leave a domain blank rather than guess it (one customer, OnCommerce, has no conf
 - **Check:** ours: every row has a value (46 in a cell, 28 "No cell: failed person checks", 30 "No cell: company not in ICP"); 25 Ready (Digital 10, Finance 13, Technology 2).
 - **Cost:** free.
 
-Add two plain text columns now: `Human Decision` (type `drop` to drop a row) and `Human Note`.
+Add two plain text columns now: `Override` (type `drop` to drop a row) and `Notes`.
 
 ---
 
@@ -315,7 +315,7 @@ Add two plain text columns now: `Human Decision` (type `drop` to drop a row) and
 
 **Why:** spec section 3 (Email). Only Ready rows, strict validation, stop at the first valid hit.
 
-1. **+ Add column** → **Find work email** → choose the **waterfall**. Providers in this order: **Prospeo**, **LeadMagic**, **Icypeas**, **Findymail**.
+1. **+ Add column** > **Find work email** > choose the **waterfall**. Providers in this order: **Prospeo**, **LeadMagic**, **Icypeas**, **Findymail**.
 2. Inputs: Full name = `Full Name`; Company domain = `Company Domain`.
 3. Validation: **LeadMagic** on every step. Settings: validation strategy conservative; **include catch-all off; include unknown off; exclude role-based on; exclude disposable on; require validation success on.**
 4. **Run condition:** `{{Ready to Contact?}} === true`
@@ -325,14 +325,14 @@ Add two plain text columns now: `Human Decision` (type `drop` to drop a row) and
 
 ---
 
-## Part 9. Send gate, human review and Email 1 draft
+## Part 9. Send gate, manual checks and Email 1 draft
 
 | Column | Plain English | Formula |
 |---|---|---|
 | `Email Matches Company?` | True if the domain after the @ equals Company Domain (stops parent-group or old-employer emails) | `!!{{Work Email}} && String({{Work Email}}).toLowerCase().split("@")[1] === String({{Company Domain}} \|\| "").toLowerCase()` |
-| `Send Ready?` | Ready, email matches, and nobody typed drop | `{{Ready to Contact?}} === true && {{Email Matches Company?}} === true && String({{Human Decision}} \|\| "").toLowerCase() !== "drop"` |
-| `Needs a Human?` | Person and company passed, but not Ready, and nobody has decided yet | `{{Pass Person Gates?}} === true && {{Company ICP Pass?}} === true && {{Ready to Contact?}} !== true && !{{Human Decision}}` |
-| `Dropped?` | Person gates failed, company failed after the lookup ran, or a human typed drop | `{{Pass Person Gates?}} !== true \|\| ({{Company ICP Pass?}} === false && !!{{Company Facts}}) \|\| String({{Human Decision}} \|\| "").toLowerCase() === "drop"` |
+| `Send Ready?` | Ready, email matches, and nobody typed drop | `{{Ready to Contact?}} === true && {{Email Matches Company?}} === true && String({{Override}} \|\| "").toLowerCase() !== "drop"` |
+| `Check Manually?` | Person and company passed, but not Ready, and I haven't looked at it yet | `{{Pass Person Gates?}} === true && {{Company ICP Pass?}} === true && {{Ready to Contact?}} !== true && !{{Override}}` |
+| `Dropped?` | Person gates failed, company failed after the lookup ran, or I typed drop | `{{Pass Person Gates?}} !== true \|\| ({{Company ICP Pass?}} === false && !!{{Company Facts}}) \|\| String({{Override}} \|\| "").toLowerCase() === "drop"` |
 
 ### Email 1 to 3 (stretch, drafts only)
 
@@ -351,7 +351,7 @@ Paste the line text from spec section 9 word for word. Greetings are plain "Hi" 
 ## Part 10. Tidy up and views
 
 1. **Descriptions:** every formula keeps its plain-English description (the AI-helper text) so the next person can read the logic. Every paid column has its run condition written out in plain English too.
-2. **Groups and colours** (New Leaders, left to right): 1 Person (grey), 2 Free person checks (blue), 3 Company facts (violet), 4 Signal: new leader from outside (orange), 5 Route and gate (yellow), 6 Work Email waterfall (red), 7 Send gate and human review (green), 8 Email 1 draft (pink). Companies: 1 Company (grey), 2 Enrich Company + fit (blue), 3 Stores + online (orange), 4 ICP decision (green).
+2. **Groups and colours** (New Leaders, left to right): 1 Person (grey), 2 Free person checks (blue), 3 Company facts (violet), 4 Signal: new leader from outside (orange), 5 Route and gate (yellow), 6 Work Email waterfall (red), 7 Send gate and manual checks (green), 8 Email 1 draft (pink). Companies: 1 Company (grey), 2 Enrich Company + fit (blue), 3 Stores + online (orange), 4 ICP decision (green).
 3. **Views** on New Leaders (each row lands in exactly one):
    - `Ready to send`: Send Ready? is checked.
    - `Held`: Dropped? not checked AND Send Ready? not checked.
@@ -363,7 +363,7 @@ Paste the line text from spec section 9 word for word. Greetings are plain "Hi" 
 
 ## Part 11. Sequencer
 
-Not built yet: angles and copy approved 2026-12-10, but no sequencer account is connected. Next: push the `Ready to send` view to a **paused** sequence with First Name, Company, all six Email 1 to 3 Subject and Body columns mapped, and do not start it.
+Not built yet, no sequencer connected. Next: push the `Ready to send` view to a **paused** sequence with First Name, Company, all six Email 1 to 3 Subject and Body columns mapped, and do not start it.
 
 ---
 
@@ -371,16 +371,16 @@ Not built yet: angles and copy approved 2026-12-10, but no sequencer account is 
 
 | Paid step | Runs on | Rough cost | Ours (measured) |
 |---|---|---|---|
-| Enrich Company | each company with a LinkedIn URL | 0.5 DC + 1 Action | 70 → 35 DC + 70 Actions |
-| Use AI (stores, online, segment) | companies passing HQ and size | 0.1 DC + 1 Action | 70 → 7 DC + 70 Actions |
-| Claygent fallback | A to C companies with an unclear answer | about 0.1 DC + 1 Action | 12 → 1.3 DC + 12 Actions |
-| Enrich Person | people passing person and company gates | 0.5 DC + 1 Action | 46 → 21.4 DC + 43 Actions |
-| Work Email waterfall + validation | Ready rows | DC on a hit, 1 Action per step run | 25 → 7.8 DC + 44 Actions |
+| Enrich Company | each company with a LinkedIn URL | 0.5 DC + 1 Action | 70 > 35 DC + 70 Actions |
+| Use AI (stores, online, segment) | companies passing HQ and size | 0.1 DC + 1 Action | 70 > 7 DC + 70 Actions |
+| Claygent fallback | A to C companies with an unclear answer | about 0.1 DC + 1 Action | 12 > 1.3 DC + 12 Actions |
+| Enrich Person | people passing person and company gates | 0.5 DC + 1 Action | 46 > 21.4 DC + 43 Actions |
+| Work Email waterfall + validation | Ready rows | DC on a hit, 1 Action per step run | 25 > 7.8 DC + 44 Actions |
 | **Total** | | | **72.5 DC + 239 Actions** |
 
 Free: the search, every formula, both lookups, Send table data, views.
 
-Worked example for a 25-person test: about 23 companies → 11.5 DC + 23 Actions (Enrich Company), 2.3 DC + 23 Actions (AI), about 0.5 DC + 4 Actions (Claygent), about 11 people → 5.5 DC + 11 Actions (Enrich Person), about 6 Ready → 2 DC + 11 Actions (emails). Roughly 22 DC + 72 Actions.
+Worked example for a 25-person test: about 23 companies > 11.5 DC + 23 Actions (Enrich Company), 2.3 DC + 23 Actions (AI), about 0.5 DC + 4 Actions (Claygent), about 11 people > 5.5 DC + 11 Actions (Enrich Person), about 6 Ready > 2 DC + 11 Actions (emails). Roughly 22 DC + 72 Actions.
 
 ---
 
@@ -407,14 +407,14 @@ Worked example for a 25-person test: about 23 companies → 11.5 DC + 23 Actions
 | Lookup says no record for a company you know is there | Domains differ (www, https, upper case) | Use the cleaned `Company Domain` formula on both sides |
 | AI answers `unclear` on many rows | Short or missing description | Let Claygent check the website; don't loosen the prompt to force a yes |
 | Waterfall cells stay "run condition not met" | Row is not Ready, or Company Domain is blank | Check `Ready to Contact?` and the domain first |
-| Enrich Person says no data | Private or very new profile | Leave it held; a human can check LinkedIn by hand |
+| Enrich Person says no data | Private or very new profile | Leave it held, check LinkedIn by hand |
 | Email found on another domain | Parent group or agency address | `Email Matches Company?` keeps it out of Send Ready; review in Held |
 
 ---
 
 ## Things the spec needs to fix
 
-1. Section 9: Emails 1 to 3 approved 2026-12-10. Next is the paused sequencer draft once PlusVibe is connected.
+1. Section 9: Emails 1 to 3 are done. Next is the paused sequencer draft once PlusVibe is connected.
 2. Section 3: the Hospitality industry mostly brought in hotel groups that fail signal 3. Consider dropping it from the search.
 3. Section 7: weekly new volume is not measured. Re-run the free search next week, import only new rows, and count them.
-4. Section 4, signal 1: people with an empty work history are held. Decide whether a human check is worth it for those, or drop them.
+4. Section 4, signal 1: people with an empty work history are held. Decide if checking those by hand is worth it, or just drop them.

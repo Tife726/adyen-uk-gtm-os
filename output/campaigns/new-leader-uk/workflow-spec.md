@@ -1,9 +1,9 @@
 # Workflow spec: new payments, digital, finance or technology leader, first 6 months (UK & Ireland)
 
-**Status:** STRUCTURE-APPROVED 2026-12-10 (signals and cells approved in chat) · angles APPROVED 2026-12-10 12:15 WAT · copy: Emails 1 to 3 APPROVED 2026-12-10 12:29 WAT (section 9), held in Clay, nothing sent
+**Status:** STRUCTURE-APPROVED 2026-12-10. Angles and copy (Emails 1-3, section 9) done the same day. Copy sits in Clay, nothing sent.
 
 **Source:** signals S3 (new CFO or Finance Director) and S5 (new CTO, IT Director or Head of Ecommerce) in `context/icp/signal-matrix.md`, merged into one workflow, W6 in the tracker. Picked for Week 2 because the W1 replatform trigger found 0 real replatforms in 30 days (see `output/campaigns/pos-replatform-uk/workflow-spec.md`, section 7).
-**Built on:** `context/icp/icp.md`, `context/icp/personas.md`, `context/docs/research/customers.md`, `context/docs/research/company.md`, `context/docs/research/market.md`.
+**Uses:** `context/icp/icp.md`, `context/icp/personas.md`, `context/docs/research/customers.md`, `context/docs/research/company.md`, `context/docs/research/market.md`.
 **Clay build:** `clay-build/` in this folder (guide, flow diagram, README with the workbook link and the measured funnel).
 
 ## 1. Mother intent [ENGINE]
@@ -28,17 +28,17 @@ A UK or Irish retailer or F&B chain that sells in stores and online has hired a 
 - Person: Clay Enrich Person (work history: previous company, current role still open).
 - Email: Clay native Work Email waterfall (Prospeo, LeadMagic, Icypeas, Findymail) with LeadMagic validation on every step; no catch-all, no unknown, no role-based addresses.
 
-## 4. Signals table [ENGINE] (approved 2026-12-10)
+## 4. Signals table [ENGINE]
 | # | Signal | Role | How it's read | Output |
 |---|---|---|---|---|
 | 1 | New leader from outside | trigger | Current role started in the last 6 months AND the role just before it in Enrich Person was at a different company. An internal promotion, an empty work history or a role that has ended fails | true / false |
-| 2 | Persona group | router | Job title, matched by keyword after the excludes in section 2: payments, ecommerce, omnichannel, digital → digital; CFO, chief financial officer, finance director, head of finance → finance; CTO, chief technology officer, IT director, head of IT, retail systems → technology | digital / finance / technology / blank (drop) |
-| 3 | Stores, online and segment | gate | Use AI on the company name, industry, description and website: has_stores, sells_online (yes / no / unclear), segment (fashion_specialty / home_garden_diy / food_beverage / other / unclear) and evidence. Unclear on stores or online in segments A to C → Claygent reads the website. Still unclear → held, never sent | pass / fail / held |
+| 2 | Persona group | router | Job title, matched by keyword after the excludes in section 2: payments, ecommerce, omnichannel, digital > digital; CFO, chief financial officer, finance director, head of finance > finance; CTO, chief technology officer, IT director, head of IT, retail systems > technology | digital / finance / technology / blank (drop) |
+| 3 | Stores, online and segment | gate | Use AI on the company name, industry, description and website: has_stores, sells_online (yes / no / unclear), segment (fashion_specialty / home_garden_diy / food_beverage / other / unclear) and evidence. Unclear on stores or online in segments A to C > Claygent reads the website. Still unclear > held, never sent | pass / fail / held |
 | 4 | Segment proof | context | Segment letter picks the sourced proof line: A END. Clothing (stores and online), B Dobbies (tills, terminals and online), C Starbucks UK (in-store payments only) | proof line |
 | 5 | Previous company | context | Enrich Person, most recent past employer that is not the current company. If it is an Adyen customer in Exclusions, flag Champion Move | name, champion move true / false |
 | 6 | Time in role | context | Months since the start date: 0 to 3 or 4 to 6 | band |
 
-## 5. Routing matrix with angles [ENGINE] (cells and angles approved 2026-12-10)
+## 5. Routing matrix with angles [ENGINE]
 3 persona groups x 3 segments. The segment only changes the proof line, so the angle is set by the persona group: 3 cells, all send.
 
 | Cell | Deterministic read | What it tells us (inferred situation) | The angle it earns |
@@ -47,7 +47,7 @@ A UK or Irish retailer or F&B chain that sells in stores and online has hired a 
 | 2 Finance | persona = finance AND company passes signal 3 | A new finance leader is reviewing suppliers and card costs | One provider for stores and online, with Interchange++ pricing so every card fee is shown, as the PSR pushes card-fee transparency (`market.md`). Proof by segment |
 | 3 Technology | persona = technology AND company passes signal 3 | A new CTO or IT leader inherits the payment integrations | One integration for stores and online, and Store and Forward keeps in-store payments running if the connection drops (`company.md`). Proof by segment |
 
-Branch coverage: every cell has first name, company name and a proof line (segment is required to pass signal 3). No cell uses signals 5 or 6 in copy; they are for the human reviewer. Claims are limited to the sourced facts above: the C proof line says in-store payments only, because the Starbucks UK story on file covers terminals, not online.
+Branch coverage: every cell has first name, company name and a proof line (segment is required to pass signal 3). Signals 5 and 6 aren't used in copy, they're just context for me when I look at a row. Claims are limited to the sourced facts above: the C proof line says in-store payments only, because the Starbucks UK story on file covers terminals, not online.
 
 ## 6. Variables contract [ENGINE]
 | Variable | Source field (Clay) | Exists in branches |
@@ -59,17 +59,17 @@ Branch coverage: every cell has first name, company name and a proof line (segme
 | `{{previous_company}}` | New Leaders: Previous Company; internal only, not used in copy | most (blank when work history is empty) |
 
 ## 7. Cadence and channel [ENGINE]
-Weekly run on new starters (the 6-month window rolls forward). Email only for the first test: 3 emails over about 10 days in the sequencer, built paused. Angles and copy approved 2026-12-10; nothing is sent until the sequencer is connected and the user starts it. Re-entry: never for the same person and role.
+Weekly run on new starters (the 6-month window rolls forward). Email only for the first test: 3 emails over about 10 days in the sequencer, built paused. Nothing goes out until I connect the sequencer and start it myself. Re-entry: never for the same person and role.
 
 **Measured volume (Clay, 2026-12-10):** the free search found 104 people (25 imported first, then the rest, 3 per company). 46 passed the person and company checks, 25 joined from outside and are still in the role, 17 have a validated work email on the company domain. Weekly new volume is not yet measured (INFERRED: a share of the 104, since the window covers 6 months).
 
 ## 8. Open questions
-- Hotel groups with restaurants (several came through the Hospitality industry) mostly failed signal 3; consider dropping Hospitality from the search.
+- Hotel groups with restaurants (came in through Hospitality) mostly failed signal 3. Probably drop Hospitality from the search next time (did that for the Week 2B audience).
 
-## 9. Copy (approved 2026-12-10)
+## 9. Copy
 Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no "congrats", no "I saw / noticed", lowercase subjects, under 120 words (bodies run 45 to 67), one question as the CTA, each follow-up adds something new. Built in Clay as formulas on New Leaders (`Email 1 Subject` to `Email 3 Body`), blank unless `Ready to Contact?` is true. Clay writes the greeting as plain "Hi"; the `{Hi|Hey}` spintax goes in the sequencer template, not in Clay. Clay uses clean helpers for names: `First Name (clean)` and `Company (short)` (drops Ltd, Limited, plc, LLP, Inc and a UK or Ireland suffix). The sender signature comes from the sequencer. Every claim is sourced: Interchange++ and Store and Forward (`company.md`), PSR card-fee transparency (`market.md`), customer facts (`customers.md`).
 
-**Email 1, day 0.** Subject by cell: Digital `store and online payments` · Finance `card fees at {{company_name}}` · Technology `payment integrations`.
+**Email 1, day 0.** Subject by cell: Digital `store and online payments`, Finance `card fees at {{company_name}}`, Technology `payment integrations`.
 
 > {Hi|Hey} {{first_name}},
 >
@@ -81,7 +81,7 @@ Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no
 - **Finance:** New finance leaders usually start with supplier costs, and card fees tend to be one of the bigger lines. With the PSR pushing for card-fee transparency, comparing providers is easier than it used to be. Adyen prices cards at Interchange++, so every fee is shown, with stores and online on one provider. *Is payment cost on your list yet at {{company_name}}?*
 - **Technology:** Stepping into a technology role usually means inheriting the payment integrations, for the tills and for the website. Adyen is one integration for stores and online, and Store and Forward keeps card payments going in store if the connection drops. *How high are payments on your list at {{company_name}}?*
 
-**Email 2, day 3 to 4.** New value: the segment's customer story. Subject by segment: A `end. clothing and adyen` · B `dobbies and adyen` · C `starbucks and adyen`.
+**Email 2, day 3 to 4.** New value: the segment's customer story. Subject by segment: A `end. clothing and adyen`, B `dobbies and adyen`, C `starbucks and adyen`.
 
 > {Hi|Hey} {{first_name}},
 >
@@ -94,7 +94,7 @@ Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no
 - **A:** END. Clothing moved its stores and its global ecommerce onto Adyen, and its CTO said it simplified their payments operations.
 - **B:** Dobbies, 53 garden centres with 1.4M club members, put its tills, terminals and online onto Adyen in the middle of a store refurbishment.
 - **C:** Starbucks runs Adyen terminals in 943 stores across the UK, Austria and Switzerland, with more than 20M cups sold through Adyen so far.
-- Cell lines: Digital "The part digital teams tend to care about is seeing the same shopper in store and online." · Finance "For finance, the useful part is one provider and one fee model to compare across channels." · Technology "For technology teams, the useful part is one integration to look after across channels."
+- Cell lines: Digital "The part digital teams tend to care about is seeing the same shopper in store and online.", Finance "For finance, the useful part is one provider and one fee model to compare across channels.", Technology "For technology teams, the useful part is one integration to look after across channels."
 
 **Email 3, day 7 to 10.** Subject `right person?`
 
@@ -106,6 +106,6 @@ Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no
 >
 > And if the first months are simply too full, is it worth picking up again in the spring?
 
-- Area by cell: Digital "payments for stores and online" · Finance "payment providers and card fees" · Technology "payment and POS integrations".
+- Area by cell: Digital "payments for stores and online", Finance "payment providers and card fees", Technology "payment and POS integrations".
 
 QA on the 17 Send Ready rows, 2026-12-10: 0 banned words or characters, 0 blank or unresolved values, Email 1 bodies 51 to 67 words, Email 2 54 to 60, Email 3 45 to 50; subjects lowercase apart from the company name, 2 to 8 words (finance subjects with long company names reach 8).

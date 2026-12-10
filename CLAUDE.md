@@ -15,12 +15,12 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
   - `signal-matrix.md`: segments x personas, 9 scored signals, 4 priorities, workflow tracker.
 - `context/docs/gtm-system.md`: the outbound system, 13 steps, tools, decisions, feedback loop, Mermaid chart. Read before designing any workflow.
 - `context/positioning/`, `context/messaging/`, `context/brand-kit/`: empty for now (stretch step 10). `/campaign-copy` creates `context/messaging/facts.md`.
-- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview). The board has small fixes the SVG lacks (see work log 2026-12-09 21:06): rebuilding and re-sending would undo them.
+- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview). I fixed a few things on the board by hand that the SVG doesn't have, so rebuilding and re-sending would undo them.
 - `knowledge-base/playbooks/`: method docs the skills read (signal matrix, workflow anatomy, copy rules, Clay).
 - `knowledge-base/learnings/`: what worked and what didn't. Write here after every weekly review.
 - `meetings/`: call notes, one file per meeting.
-- `output/campaigns/pos-replatform-uk/workflow-spec.md`: workflow W1 (POS or ecommerce replatform). STRUCTURE-APPROVED, copy pending, parked: 0 real replatforms in 30 days.
-- `output/campaigns/new-leader-uk/workflow-spec.md`: workflow W6 (new payments, digital, finance or technology leader, first 6 months), the Week 2 Clay build. STRUCTURE-APPROVED, angles waiting for sign-off. `clay-build/` holds the build guide, flow diagram (.png, .html, .json) and README with the Clay workbook link, funnel and spend.
+- `output/campaigns/pos-replatform-uk/workflow-spec.md`: workflow W1 (POS or ecommerce replatform). Parked, 0 real replatforms in 30 days.
+- `output/campaigns/new-leader-uk/workflow-spec.md`: workflow W6 (new payments, digital, finance or technology leader, first 6 months), the Week 2 Clay build. Signals, angles and Emails 1-3 done. `clay-build/` has the build guide, flow diagram and README with the workbook link, funnel and spend. `audience-workflow/` is Week 2B (audience segment + ICP check workflow).
 - `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro; the Notion prompt is dropped), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
 - `weekly-priorities/`: one file per ISO week, linked to the work log of the same name.
 - `work-log/`: one file per ISO week; every change gets a timestamped entry.
@@ -41,7 +41,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
 - Miro (plugin miro@miro-ai, project scope): GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/
-- GitHub is the only published copy of the docs (Notion dropped 2026-12-09).
+- GitHub is the only published copy of the docs (skipped Notion).
 
 ## Skills
 `signal-matrix`, `campaign-strategy`, `build-workflow-spec`, `campaign-copy`, `miro-gtm-flowchart`, `build-clay`, `clay-build-plan`, `prompt-builder`, `campaign-contract`, `design-clay-table-json`, `import-clay-table`, `save-clay-schema`, `calculate-costs`, `workspace-cost-audit`, `export-tables`, `campaign-qa`, `crawl4ai`, `agent-browser`, `inbox-placement-test`.
