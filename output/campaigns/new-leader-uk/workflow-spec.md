@@ -1,6 +1,6 @@
 # Workflow spec: new payments, digital, finance or technology leader, first 6 months (UK & Ireland)
 
-**Status:** STRUCTURE-APPROVED 2026-12-10 (signals and cells approved in chat) · angles proposed 2026-12-10, waiting for sign-off · copy: Email 1 draft lines only, held in Clay, nothing sent
+**Status:** STRUCTURE-APPROVED 2026-12-10 (signals and cells approved in chat) · angles APPROVED 2026-12-10 12:15 WAT · copy: Emails 1 to 3 APPROVED 2026-12-10 12:29 WAT (section 9), held in Clay, nothing sent
 
 **Source:** signals S3 (new CFO or Finance Director) and S5 (new CTO, IT Director or Head of Ecommerce) in `context/icp/signal-matrix.md`, merged into one workflow, W6 in the tracker. Picked for Week 2 because the W1 replatform trigger found 0 real replatforms in 30 days (see `output/campaigns/pos-replatform-uk/workflow-spec.md`, section 7).
 **Built on:** `context/icp/icp.md`, `context/icp/personas.md`, `context/docs/research/customers.md`, `context/docs/research/company.md`, `context/docs/research/market.md`.
@@ -38,7 +38,7 @@ A UK or Irish retailer or F&B chain that sells in stores and online has hired a 
 | 5 | Previous company | context | Enrich Person, most recent past employer that is not the current company. If it is an Adyen customer in Exclusions, flag Champion Move | name, champion move true / false |
 | 6 | Time in role | context | Months since the start date: 0 to 3 or 4 to 6 | band |
 
-## 5. Routing matrix with angles [ENGINE] (cells approved 2026-12-10; angles proposed, waiting for sign-off)
+## 5. Routing matrix with angles [ENGINE] (cells and angles approved 2026-12-10)
 3 persona groups x 3 segments. The segment only changes the proof line, so the angle is set by the persona group: 3 cells, all send.
 
 | Cell | Deterministic read | What it tells us (inferred situation) | The angle it earns |
@@ -59,10 +59,53 @@ Branch coverage: every cell has first name, company name and a proof line (segme
 | `{{previous_company}}` | New Leaders: Previous Company; internal only, not used in copy | most (blank when work history is empty) |
 
 ## 7. Cadence and channel [ENGINE]
-Weekly run on new starters (the 6-month window rolls forward). Email only for the first test: 3 emails over about 10 days in the sequencer, built paused. Nothing is sent until the angles and copy are approved. Re-entry: never for the same person and role.
+Weekly run on new starters (the 6-month window rolls forward). Email only for the first test: 3 emails over about 10 days in the sequencer, built paused. Angles and copy approved 2026-12-10; nothing is sent until the sequencer is connected and the user starts it. Re-entry: never for the same person and role.
 
 **Measured volume (Clay, 2026-12-10):** the free search found 104 people (25 imported first, then the rest, 3 per company). 46 passed the person and company checks, 25 joined from outside and are still in the role, 17 have a validated work email on the company domain. Weekly new volume is not yet measured (INFERRED: a share of the 104, since the window covers 6 months).
 
 ## 8. Open questions
-- Approve or change the three angles in section 5 before any copy beyond the Email 1 draft is written.
 - Hotel groups with restaurants (several came through the Hospitality industry) mostly failed signal 3; consider dropping Hospitality from the search.
+
+## 9. Copy (approved 2026-12-10)
+Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no "congrats", no "I saw / noticed", lowercase subjects, under 120 words (bodies run 45 to 67), one question as the CTA, each follow-up adds something new. Built in Clay as formulas on New Leaders (`Email 1 Subject` to `Email 3 Body`), blank unless `Ready to Contact?` is true. `{Hi|Hey}` is spintax for the sequencer. The sender signature comes from the sequencer. Every claim is sourced: Interchange++ and Store and Forward (`company.md`), PSR card-fee transparency (`market.md`), customer facts (`customers.md`).
+
+**Email 1, day 0.** Subject by cell: Digital `store and online payments` · Finance `card fees at {{company_name}}` · Technology `payment integrations`.
+
+> {Hi|Hey} {{first_name}},
+>
+> [cell line, below]
+>
+> Is / How high [cell question] at {{company_name}}?
+
+- **Digital:** The first months in a new digital role usually mean mapping how stores and online fit together, payments included. When the two run on separate payment systems, it gets hard to see one customer across both. Adyen runs store and online payments on one platform, so the same shopper shows up once. *Is joining up the channels on your list at {{company_name}}?*
+- **Finance:** New finance leaders usually start with supplier costs, and card fees tend to be one of the bigger lines. With the PSR pushing for card-fee transparency, comparing providers is easier than it used to be. Adyen prices cards at Interchange++, so every fee is shown, with stores and online on one provider. *Is payment cost on your list yet at {{company_name}}?*
+- **Technology:** Stepping into a technology role usually means inheriting the payment integrations, for the tills and for the website. Adyen is one integration for stores and online, and Store and Forward keeps card payments going in store if the connection drops. *How high are payments on your list at {{company_name}}?*
+
+**Email 2, day 3 to 4.** New value: the segment's customer story. Subject by segment: A `end. clothing and adyen` · B `dobbies and adyen` · C `starbucks and adyen`.
+
+> {Hi|Hey} {{first_name}},
+>
+> One example that may be close to home: [segment story]
+>
+> [cell line]
+>
+> Would it help to see how they set it up?
+
+- **A:** END. Clothing moved its stores and its global ecommerce onto Adyen, and its CTO said it simplified their payments operations.
+- **B:** Dobbies, 53 garden centres with 1.4M club members, put its tills, terminals and online onto Adyen in the middle of a store refurbishment.
+- **C:** Starbucks runs Adyen terminals in 943 stores across the UK, Austria and Switzerland, with more than 20M cups sold through Adyen so far.
+- Cell lines: Digital "The part digital teams tend to care about is seeing the same shopper in store and online." · Finance "For finance, the useful part is one provider and one fee model to compare across channels." · Technology "For technology teams, the useful part is one integration to look after across channels."
+
+**Email 3, day 7 to 10.** Subject `right person?`
+
+> {Hi|Hey} {{first_name}},
+>
+> Last note from me on this.
+>
+> If [area] at {{company_name}} sit with someone else, who would be the right person to ask?
+>
+> And if the first months are simply too full, is it worth picking up again in the spring?
+
+- Area by cell: Digital "payments for stores and online" · Finance "payment providers and card fees" · Technology "payment and POS integrations".
+
+QA on the 17 Send Ready rows, 2026-12-10: 0 banned words or characters, 0 blank or unresolved values, Email 1 bodies 51 to 67 words, Email 2 54 to 60, Email 3 45 to 50; subjects lowercase apart from the company name, 2 to 8 words (finance subjects with long company names reach 8).

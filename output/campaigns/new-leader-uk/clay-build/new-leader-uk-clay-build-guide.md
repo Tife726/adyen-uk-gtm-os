@@ -334,17 +334,17 @@ Add two plain text columns now: `Human Decision` (type `drop` to drop a row) and
 | `Needs a Human?` | Person and company passed, but not Ready, and nobody has decided yet | `{{Pass Person Gates?}} === true && {{Company ICP Pass?}} === true && {{Ready to Contact?}} !== true && !{{Human Decision}}` |
 | `Dropped?` | Person gates failed, company failed after the lookup ran, or a human typed drop | `{{Pass Person Gates?}} !== true \|\| ({{Company ICP Pass?}} === false && !!{{Company Facts}}) \|\| String({{Human Decision}} \|\| "").toLowerCase() === "drop"` |
 
-### Email 1 lines (stretch, drafts only)
+### Email 1 to 3 (stretch, drafts only)
 
-Angles are the proposed ones in spec section 5 (waiting for sign-off). Every claim is sourced: Interchange++ and Store and Forward in `company.md`, PSR card-fee transparency in `market.md`, proof lines in `customers.md` (Starbucks UK is in-store only, so its line says so).
+The full copy and its rules are in spec section 9. Six formula columns, each blank unless `Ready to Contact?` is true: `Email 1 Subject`, `Email 1 Body`, `Email 2 Subject`, `Email 2 Body`, `Email 3 Subject`, `Email 3 Body`. Each one picks its lines from a small lookup on `Persona Group` (the cell) and, for Email 2, `Company Segment` (the customer story), for example:
 
-- `Email 1 Subject`: blank unless Ready; `one view of store and online at` / `payment costs at` / `fewer payment integrations at` + Company, by Persona Group.
-- `Email 1 Opener`:
 ```javascript
-{{Ready to Contact?}} !== true ? "" : "Hi " + {{First Name}} + ", congrats on the new role at " + {{Company}} + ". " + ({"digital":"In the first months most digital leaders find store and online sales sitting in different payment systems, so nobody sees one customer across both. Adyen runs both on one platform.","finance":"An early finance job is usually counting the payment providers behind card fees. Adyen puts stores and online on one provider, with Interchange++ pricing so every card fee is shown, which matters more as the PSR pushes card-fee transparency.","technology":"Payments are one of the messier integrations to inherit. Adyen is one integration for stores and online, and Store and Forward keeps taking card payments in store if the connection drops."})[{{Persona Group}}] + " " + ({"A":"END. Clothing runs its stores and online on Adyen.","B":"Dobbies runs its tills, terminals and online on Adyen.","C":"Starbucks UK takes its in-store payments on Adyen."})[{{Company Segment}}] + " Worth a short call to compare notes?"
+{{Ready to Contact?}} !== true ? "" : "{Hi|Hey} " + {{First Name}} + ",\n\n" + ({"A":"One example that may be close to home: END. Clothing ...","B":"... Dobbies ...","C":"... Starbucks ..."})[{{Company Segment}}] + "\n\n" + ({"digital":"...","finance":"...","technology":"..."})[{{Persona Group}}] + "\n\nWould it help to see how they set it up?"
 ```
 
-**Check:** read 3 drafts aloud, one per cell; no "undefined", no blank proof line. Ours: 17 of 17 Send Ready drafts complete. **Cost:** free.
+Paste the line text from spec section 9 word for word. `{Hi|Hey}` stays as spintax for the sequencer to resolve.
+
+**Check:** read one full sequence per cell aloud; no "undefined", no blank line; scan every Send Ready row against `copy-bans.yaml`. Ours: 17 of 17 pass, bodies 45 to 67 words. **Cost:** free.
 
 ---
 
@@ -363,7 +363,7 @@ Angles are the proposed ones in spec section 5 (waiting for sign-off). Every cla
 
 ## Part 11. Sequencer
 
-Not built this week: the angles in spec section 5 are still waiting for sign-off. When approved: push the `Ready to send` view to a **paused** sequence with First Name, Company, Email 1 Subject and Email 1 Opener mapped, and do not start it.
+Not built yet: angles and copy approved 2026-12-10, but no sequencer account is connected. Next: push the `Ready to send` view to a **paused** sequence with First Name, Company, all six Email 1 to 3 Subject and Body columns mapped, and do not start it.
 
 ---
 
@@ -414,7 +414,7 @@ Worked example for a 25-person test: about 23 companies → 11.5 DC + 23 Actions
 
 ## Things the spec needs to fix
 
-1. Section 5: the three angles are proposed, not approved. Approve or change them before any copy beyond the Email 1 draft.
+1. Section 9: Emails 1 to 3 approved 2026-12-10. Next is the paused sequencer draft once PlusVibe is connected.
 2. Section 3: the Hospitality industry mostly brought in hotel groups that fail signal 3. Consider dropping it from the search.
 3. Section 7: weekly new volume is not measured. Re-run the free search next week, import only new rows, and count them.
 4. Section 4, signal 1: people with an empty work history are held. Decide whether a human check is worth it for those, or drop them.
