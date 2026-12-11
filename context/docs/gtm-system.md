@@ -32,6 +32,17 @@ Tools: Claude Code + GitHub (Context OS), Clay (signals, enrichment, routing, pe
 | Composable workflows | Steps 3 to 12 are the same for every signal. A new signal only changes step 2 and the angle |
 | Tight feedback loops | Step 13 writes results back into the Context OS every week |
 
+## Clay to n8n to Sheet (Week 4)
+
+Clay (New Leaders table) > n8n (webhook clay-leads, routes hot / other / review) > Google Sheet "Adyen Week 4 n8n" (Leads tab, plus a Runs tab). Hot rows and Sheet errors also post to Slack #replies.
+The rule and what happens on each route are in `output/campaigns/new-leader-uk/workflow-spec.md`, section 10. The workflow JSON is in `n8n/`.
+
+| From | To | How |
+|---|---|---|
+| Clay New Leaders | n8n | HTTP API column, POST JSON, one row at a time, run by hand |
+| n8n | Google Sheet | Google Sheets node, append to Leads and Runs |
+| n8n | Slack #replies | Incoming webhook (URL only lives in n8n) |
+
 ## Flowchart
 
 GitHub draws this automatically. The Miro version is on the board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/ (built from `diagrams/adyen-uk-gtm-system.json`).

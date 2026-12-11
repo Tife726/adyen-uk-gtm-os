@@ -7,6 +7,8 @@ Funnel: 98 found in the free search, 104 imported (UK 99, IE 5), 76 passed the p
 
 Spec: [../workflow-spec.md](../workflow-spec.md), build guide: [new-leader-uk-clay-build-guide.md](new-leader-uk-clay-build-guide.md), diagram: [new-leader-uk-clay-flow.png](new-leader-uk-clay-flow.png)
 
+Week 4: added Fit Score (0-100) and Send to n8n columns. Details in the n8n folder and section 10 of the spec.
+
 Nothing has been sent, no sequencer connected yet. No lead data in the repo, the exclusions CSV and all the people stay in Clay.
 
 ![Clay flow](new-leader-uk-clay-flow.png)

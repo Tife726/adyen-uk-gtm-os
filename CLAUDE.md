@@ -23,6 +23,8 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - `output/campaigns/pos-replatform-uk/workflow-spec.md`: workflow W1 (POS or ecommerce replatform). Parked, 0 real replatforms in 30 days.
 - `output/campaigns/new-leader-uk/workflow-spec.md`: workflow W6 (new payments, digital, finance or technology leader, first 6 months), the Week 2 Clay build. Signals, angles and Emails 1-3 done. `clay-build/` has the build guide, flow diagram and README with the workbook link, funnel and spend. `audience-workflow/` is Week 2B (audience segment + ICP check workflow).
 - `output/campaigns/inbound-demo-uk/README.md`: Week 3, demo request to MQL to deal, tests and links.
+- `n8n/`: n8n workflows. Read n8n/CLAUDE.md before building or changing a workflow.
+- `.mcp.json`: the n8n-mcp server for this project (docs and validation only, no n8n API key). The n8n skills sit in `.claude/skills/n8n-*`.
 - `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro; the Notion prompt is dropped), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
 - `weekly-priorities/`: one file per ISO week, linked to the work log of the same name.
 - `work-log/`: one file per ISO week; every change gets a timestamped entry.
@@ -39,7 +41,8 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - Claude Code + GitHub: where the Context OS lives; GitHub is the source of truth: https://github.com/Tife726/adyen-uk-gtm-os (public).
 - Clay: signals, enrichment, ICP check, people, email waterfall. Workspace "Tife's Workspace"; Week 2 workbook linked in `output/campaigns/new-leader-uk/clay-build/README.md`. Leads stay in Clay, never in this repo.
 - treg (CLI): paid data lookups. Check the price before every call.
-- HubSpot: CRM, connected to Clay. Rules in `context/docs/crm-rules.md`. n8n: scheduling, reply handling, weekly report.
+- HubSpot: CRM, connected to Clay. Rules in `context/docs/crm-rules.md`.
+- n8n (Cloud trial, from 11 Dec): Clay New Leaders to a Google Sheet, routed hot / other / review. Later: scheduling, reply handling, weekly report.
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
 - Miro (plugin miro@miro-ai, project scope): GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/

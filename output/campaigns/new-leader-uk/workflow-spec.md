@@ -109,3 +109,14 @@ Written to `knowledge-base/playbooks/copy-iron-laws.md` and `copy-bans.yaml`: no
 - Area by cell: Digital "payments for stores and online", Finance "payment providers and card fees", Technology "payment and POS integrations".
 
 QA on the 17 Send Ready rows, 2026-12-10: 0 banned words or characters, 0 blank or unresolved values, Email 1 bodies 51 to 67 words, Email 2 54 to 60, Email 3 45 to 50; subjects lowercase apart from the company name, 2 to 8 words (finance subjects with long company names reach 8).
+
+## 10. n8n: Clay to Sheet (Week 4)
+**Routing rule:** a row with a Fit Score of 70 or higher is hot, under 70 is other, and a row with no fit score, email or company goes to review and doesn't get a score.
+
+- **Trigger:** an HTTP API column on New Leaders posts each row to the n8n webhook (POST, path clay-leads). Auto-run off, and it only runs when Fit Score isn't empty.
+- **Fit Score (Clay formula, free):** Title OK? 15, Company ICP Pass? 35, Joined From Outside? 35, segment A 10 / B 6 / C 3, Still Employed? 5. Out of 100. My own weights (INFERRED), picked so an internal move at a good company lands at 65 and stays under 70.
+- **hot:** row goes to the Leads tab and a short alert goes to Slack #replies.
+- **other:** row goes to the Leads tab, nothing else.
+- **review:** row goes to the Leads tab with the reason (for example "Missing: email") and I look at it by hand. Most rows land here because the email waterfall only ran on the 25 ready to contact.
+- Every run also writes a line to the Runs tab. If the Sheet append fails, the error goes to Slack #replies.
+- Card, rules and JSON: `n8n/wireframe.md`, `n8n/CLAUDE.md`, `n8n/clay-to-sheet.json`.

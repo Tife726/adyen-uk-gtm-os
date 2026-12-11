@@ -1,0 +1,372 @@
+{
+  "name": "Clay to Sheet - New Leaders",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clay-leads",
+        "options": {}
+      },
+      "id": "w1",
+      "name": "Clay webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Clay drops empty fields, so a missing key = empty\nconst fields = ['first_name', 'last_name', 'job_title', 'company', 'email', 'linkedin_url', 'fit_score'];\nconst clean = (x) => (x === undefined || x === null) ? '' : String(x).trim();\n\nreturn $input.all().map((item) => {\n  const b = item.json.body || {};\n  const row = {};\n  for (const f of fields) row[f] = clean(b[f]);\n\n  const missing = ['fit_score', 'email', 'company'].filter((k) => row[k] === '');\n  const score = Number(row.fit_score);\n  const badScore = row.fit_score !== '' && (isNaN(score) || score < 0 || score > 100);\n\n  let route, reasons;\n  if (missing.length) {\n    route = 'review';\n    reasons = 'Missing: ' + missing.join(', ');\n  } else if (badScore) {\n    route = 'review';\n    reasons = 'fit_score is not a number from 0 to 100: ' + row.fit_score;\n  } else {\n    route = score >= 70 ? 'hot' : 'other';\n    reasons = route === 'hot' ? 'Fit score ' + score + ', 70 or higher' : 'Fit score ' + score + ', under 70';\n  }\n\n  return { json: { ...row, fit_score: (route === 'review' || badScore) ? row.fit_score : score, route, reasons } };\n});"
+      },
+      "id": "c1",
+      "name": "Check score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "g1",
+      "name": "Add to Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "route",
+              "value": "={{ $('Check score').item.json.route }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "status",
+              "value": "logged",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "company",
+              "value": "={{ $('Check score').item.json.company }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s0",
+      "name": "Log run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Runs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "g2",
+      "name": "Add to Runs",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        940,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r_hot",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r_other",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "other",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "other"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r_review",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "review"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s1",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1160,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "PASTE_SLACK_WEBHOOK_URL_IN_N8N",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'Hot lead: ' + $('Check score').item.json.first_name + ' ' + $('Check score').item.json.last_name + ', ' + $('Check score').item.json.job_title + ' at ' + $('Check score').item.json.company + ' (fit ' + $('Check score').item.json.fit_score + ')' }) }}",
+        "options": {}
+      },
+      "id": "h1",
+      "name": "Slack hot lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n2",
+      "name": "Other",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n3",
+      "name": "Review",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "PASTE_SLACK_WEBHOOK_URL_IN_N8N",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'n8n could not add a row to the Sheet. ' + $('Check score').item.json.company + ', ' + $('Check score').item.json.email + ', route ' + $('Check score').item.json.route + '. Rerun it from Clay.' }) }}",
+        "options": {}
+      },
+      "id": "e1",
+      "name": "Slack sheet error",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        160
+      ]
+    }
+  ],
+  "connections": {
+    "Clay webhook": {
+      "main": [
+        [
+          {
+            "node": "Check score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check score": {
+      "main": [
+        [
+          {
+            "node": "Add to Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Leads": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack sheet error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log run": {
+      "main": [
+        [
+          {
+            "node": "Add to Runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Runs": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Slack hot lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Other",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
