@@ -1,0 +1,307 @@
+{
+  "title": "Adyen UK & Ireland: GTM system as built",
+  "subtitle": "What I actually built in Weeks 1 to 4. Illustrative, from public sources, not affiliated with Adyen.",
+  "rows": [
+    {
+      "title": "Find and qualify (Clay)",
+      "direction": "ltr",
+      "columns": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F"
+      ]
+    },
+    {
+      "title": "Score, route and write (Clay + n8n)",
+      "direction": "rtl",
+      "columns": [
+        "2A",
+        "2B",
+        "2C",
+        [
+          "2D",
+          "2E",
+          "2F"
+        ],
+        "2G"
+      ]
+    },
+    {
+      "title": "Inbound demo to deal (HubSpot)",
+      "direction": "ltr",
+      "columns": [
+        "3A",
+        "3B",
+        "3C",
+        "3D",
+        "3E",
+        "3F"
+      ]
+    }
+  ],
+  "nodes": {
+    "1A": {
+      "kind": "start",
+      "title": "Context OS",
+      "sub": "ICP, personas, signals, facts",
+      "tools": [
+        "claude_code",
+        "github"
+      ]
+    },
+    "1B": {
+      "kind": "step",
+      "title": "New leader signal",
+      "sub": [
+        "Payments, digital, finance, tech",
+        "Started in the last 6 months",
+        "UK & IE retail and F&B"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "1C": {
+      "kind": "step",
+      "title": "Company check",
+      "sub": [
+        "Enrich Company",
+        "AI: stores + online, segment",
+        "Claygent if unclear",
+        "At scale: Audience + Workflow"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "1D": {
+      "kind": "decision",
+      "title": "ICP fit?"
+    },
+    "drop": {
+      "kind": "exit",
+      "title": "Drop",
+      "sub": "Online only, wrong size",
+      "below": "1D"
+    },
+    "1E": {
+      "kind": "decision",
+      "title": "From outside?"
+    },
+    "held": {
+      "kind": "exit",
+      "title": "Held",
+      "sub": "Internal move or no history",
+      "below": "1E"
+    },
+    "1F": {
+      "kind": "step",
+      "title": "Work email",
+      "sub": [
+        "4 provider waterfall",
+        "Validated, no catch-all"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "2A": {
+      "kind": "step",
+      "title": "Fit score 0 to 100",
+      "sub": "Clay formula, free",
+      "tools": [
+        "clay"
+      ]
+    },
+    "2B": {
+      "kind": "step",
+      "title": "Send to n8n",
+      "sub": "Webhook, one row at a time",
+      "tools": [
+        "clay",
+        "n8n"
+      ]
+    },
+    "2C": {
+      "kind": "decision",
+      "title": "Route?"
+    },
+    "2D": {
+      "kind": "branch",
+      "title": "Hot",
+      "sub": "70+: Sheet + Slack alert"
+    },
+    "2E": {
+      "kind": "branch",
+      "title": "Other",
+      "sub": "Under 70: Sheet"
+    },
+    "2F": {
+      "kind": "branch",
+      "title": "Review",
+      "sub": "No score, email or company"
+    },
+    "2G": {
+      "kind": "step",
+      "title": "Emails 1 to 3",
+      "sub": [
+        "Angle by persona",
+        "Proof line by segment",
+        "Not sent yet"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "3A": {
+      "kind": "start",
+      "title": "Demo request",
+      "sub": "HubSpot form",
+      "tools": [
+        "hubspot"
+      ]
+    },
+    "3B": {
+      "kind": "step",
+      "title": "ICP check",
+      "sub": "Clay webhook, writes fit back",
+      "tools": [
+        "clay"
+      ]
+    },
+    "3C": {
+      "kind": "decision",
+      "title": "Fits ICP?"
+    },
+    "nq": {
+      "kind": "exit",
+      "title": "Unqualified",
+      "sub": "Or Needs review",
+      "below": "3C"
+    },
+    "3D": {
+      "kind": "step",
+      "title": "MQL",
+      "sub": "Owner + call task",
+      "tools": [
+        "hubspot"
+      ]
+    },
+    "3E": {
+      "kind": "step",
+      "title": "SQL to deal",
+      "sub": [
+        "Discovery held",
+        "Amount by headcount"
+      ],
+      "tools": [
+        "hubspot"
+      ]
+    },
+    "3F": {
+      "kind": "start",
+      "title": "Weekly review",
+      "sub": "Results back into the Context OS",
+      "tools": [
+        "claude_code"
+      ],
+      "align": "bottom"
+    }
+  },
+  "edges": [
+    [
+      "1A",
+      "1B"
+    ],
+    [
+      "1B",
+      "1C"
+    ],
+    [
+      "1C",
+      "1D"
+    ],
+    [
+      "1D",
+      "1E",
+      "Yes"
+    ],
+    [
+      "1D",
+      "drop",
+      "No"
+    ],
+    [
+      "1E",
+      "1F",
+      "Yes"
+    ],
+    [
+      "1E",
+      "held",
+      "No"
+    ],
+    [
+      "1F",
+      "2A"
+    ],
+    [
+      "2A",
+      "2B"
+    ],
+    [
+      "2B",
+      "2C"
+    ],
+    [
+      "2C",
+      "2D"
+    ],
+    [
+      "2C",
+      "2E"
+    ],
+    [
+      "2C",
+      "2F"
+    ],
+    [
+      "2D",
+      "2G"
+    ],
+    [
+      "3A",
+      "3B"
+    ],
+    [
+      "3B",
+      "3C"
+    ],
+    [
+      "3C",
+      "3D",
+      "Yes"
+    ],
+    [
+      "3C",
+      "nq",
+      "No"
+    ],
+    [
+      "3D",
+      "3E"
+    ],
+    [
+      "3E",
+      "3F"
+    ]
+  ],
+  "loop": {
+    "from": "3F",
+    "to": "1A",
+    "label": "Weekly loop: what worked goes back into the Context OS"
+  }
+}

@@ -16,7 +16,8 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - `context/docs/crm-rules.md`: HubSpot rules, lifecycle stages, lead status, pipeline, fields. Read before touching HubSpot.
 - `context/docs/gtm-system.md`: the outbound system, 13 steps, tools, decisions, feedback loop, Mermaid chart. Read before designing any workflow.
 - `context/positioning/`, `context/messaging/`, `context/brand-kit/`: empty for now (stretch step 10). `/campaign-copy` creates `context/messaging/facts.md`.
-- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview). I fixed a few things on the board by hand that the SVG doesn't have, so rebuilding and re-sending would undo them.
+- `case-study/`: Week 5 case study page (index.html + img/), deployed on Vercel.
+- `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview). I fixed a few things on the board by hand that the SVG doesn't have, so rebuilding and re-sending would undo them. `adyen-uk-gtm-system-built.*` is the system as I actually built it (Weeks 1 to 4), on the same board to the right of the first one.
 - `knowledge-base/playbooks/`: method docs the skills read (signal matrix, workflow anatomy, copy rules, Clay).
 - `knowledge-base/learnings/`: what worked and what didn't. Write here after every weekly review.
 - `meetings/`: call notes, one file per meeting.

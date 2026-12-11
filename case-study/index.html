@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adyen UK & Ireland GTM system | Tife Adunade</title>
+<meta name="description" content="A signal-led GTM system for Adyen Unified Commerce in the UK and Ireland, built in Clay, HubSpot and n8n. Treford GTM Engineering Bootcamp case study by Tife Adunade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b1b1f;--muted:#5d5d66;--line:#e6e3dc;--bg:#fbfaf7;--card:#ffffff;--accent:#5b2fd0;--accent-soft:#efeafd;--hot:#1f8a4c;--warn:#b25d00}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.65}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .wide{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+  header.top .wide{display:flex;justify-content:space-between;align-items:center;height:58px;font-size:14px}
+  header.top b{font-weight:600}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:76px 0 40px}
+  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.01em}
+  .lede{font-size:20px;color:#36363d;max-width:720px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:14px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 10px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .stat span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:32px;line-height:1.2;margin:0 0 6px}
+  .num{font-family:Inter,sans-serif;font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.06em;display:block;margin-bottom:6px}
+  h3{font-size:19px;margin:30px 0 8px}
+  p{margin:12px 0}
+  ul{padding-left:20px;margin:10px 0} li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#f6f4ee;font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+  .pill.g{background:#e3f4ea;color:var(--hot)} .pill.o{background:#fdf0e1;color:var(--warn)} .pill.x{background:#eee;color:#666}
+  figure{margin:24px 0}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:14px;background:#fff}
+  figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+  .board{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+  .board img{border:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h4{margin:0 0 6px;font-size:16px}
+  .card p{margin:6px 0;font-size:15.5px;color:#3a3a42}
+  .note{background:var(--accent-soft);border-radius:12px;padding:14px 18px;font-size:15.5px}
+  .links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+  .links a span{color:var(--muted);font-size:14px;display:block}
+  .links a:hover b{color:var(--accent)}
+  code{font-size:14px;background:#f1efe9;padding:1px 6px;border-radius:5px}
+  footer{padding:40px 0 70px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}nav{display:none}body{font-size:16px}table{font-size:14px}th,td{padding:8px 10px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wide">
+  <b>Tife Adunade</b>
+  <nav><a href="#problem">Problem</a><a href="#icp">ICP + signals</a><a href="#system">System</a><a href="#build">Build</a><a href="#results">What broke</a><a href="#next">Next</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="eyebrow">GTM system case study</span>
+  <h1>Finding UK retailers in the window where a payments switch is possible</h1>
+  <p class="lede">I built a signal-led GTM system for Adyen's Unified Commerce product in the UK and Ireland. It finds the right companies and people in Clay, sorts and routes them with n8n, and handles inbound demo requests through to a deal in HubSpot.</p>
+  <div class="meta">
+    <span>Treford GTM Engineering Bootcamp, Cohort 1</span>
+    <span>Claude Code, GitHub, Clay, HubSpot, n8n</span>
+    <span>December 2026</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>104</b><span>new leaders pulled from a free Clay search</span></div>
+    <div class="stat"><b>17</b><span>send ready, with a verified email on the company domain</span></div>
+    <div class="stat"><b>72.5</b><span>Data Credits for the whole Week 2 table</span></div>
+    <div class="stat"><b>104/104</b><span>Clay rows routed by n8n into the Sheet</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">Built from public sources as a learning project. I don't work for Adyen and this isn't affiliated with them. Nothing was sent to anyone.</p>
+</div>
+
+<section id="problem"><div class="wrap">
+  <span class="num">01</span>
+  <h2>The company and the problem</h2>
+  <p>Adyen runs payments online, in store and in apps on one platform. I picked one motion to build for: <b>Unified Commerce for multi-location retail and F&amp;B in the UK and Ireland</b>. Their recent UK wins are all businesses that sell in stores and online (END. Clothing, Dobbies, Starbucks UK), and EMEA is their biggest region.</p>
+  <p>The hard part is timing. A chain with 80 stores doesn't change payment provider because someone sends a nice email. It changes when something else is already moving: a new platform, a new finance or digital lead, new countries. So the system had to do three things:</p>
+  <ul>
+    <li>spot those moments early, using data that actually exists for UK retailers</li>
+    <li>only spend credits on companies that really sell in stores and online</li>
+    <li>keep the CRM clean, so a demo request becomes an MQL and then a deal without anyone retyping things</li>
+  </ul>
+</div></section>
+
+<section id="icp"><div class="wrap">
+  <span class="num">02</span>
+  <h2>ICP and signals</h2>
+  <h3>Who I target</h3>
+  <table>
+    <tr><th>Layer</th><th>In</th></tr>
+    <tr><td>Firmographic</td><td>HQ in the UK or Ireland. Physical stores or sites <b>and</b> selling online. Roughly 10 to 1,000 locations, 201 to 10,000 staff on LinkedIn.</td></tr>
+    <tr><td>Segments</td><td><b>A</b> fashion and specialty retail, <b>B</b> home, garden and DIY, <b>C</b> multi-site food and beverage</td></tr>
+    <tr><td>Technographic</td><td>On a POS or commerce platform Adyen already plugs into, or using different providers for online and in-store</td></tr>
+    <tr><td>Personas</td><td>Champion: Head of Payments or Head of Ecommerce / Digital. Buyer: CFO or Finance Director. Influencer: CTO or IT Director.</td></tr>
+    <tr><td>Not a fit</td><td>Online-only brands, hotel groups, manufacturers and wholesalers, Adyen's existing UK customers and its competitors</td></tr>
+  </table>
+  <p>Every fact behind this has a source in the repo, and my own guesses are marked as INFERRED.</p>
+
+  <h3>The signal map</h3>
+  <p>I scored 9 signals on four tests (buying reason, volume, data I can actually get, and whether there's a natural story to tell) and killed four others, like funding rounds (UK chains are rarely VC funded) and headcount growth (store staff mostly aren't on LinkedIn).</p>
+  <table>
+    <tr><th>Signal</th><th class="n">Score</th><th>What happened</th></tr>
+    <tr><td>S1 POS or ecommerce replatform</td><td class="n">10/12</td><td><span class="pill o">Parked</span> My top pick, but I measured it: 0 real replatforms in 30 days</td></tr>
+    <tr><td>S3 + S5 New finance, digital or tech leader</td><td class="n">9/12</td><td><span class="pill g">Built</span> Merged into one workflow. A new leader reviews the stack in their first months</td></tr>
+    <tr><td>S2 Hiring a payments role</td><td class="n">10/12</td><td><span class="pill x">Later</span> Real, but low volume</td></tr>
+    <tr><td>S4 International expansion</td><td class="n">10/12</td><td><span class="pill x">Later</span> Needs a check that the country is actually new</td></tr>
+    <tr><td>S6 to S8 Store openings, split providers, loyalty</td><td class="n">8 to 9</td><td><span class="pill x">Later</span> Patchy data or only useful combined with another signal</td></tr>
+    <tr><td>S9 UK card-fee regulation</td><td class="n">9/12</td><td><span class="pill x">Context</span> Applies to everyone, so it says nothing about why this company, now</td></tr>
+  </table>
+  <div class="note">The biggest lesson from Week 1: the signal I liked most on paper had no volume. Measuring it before building saved me a week of building something empty.</div>
+</div></section>
+
+<section id="system"><div class="wide">
+  <div class="wrap" style="padding:0">
+    <span class="num">03</span>
+    <h2>The system</h2>
+    <p>Three lanes. The top two are outbound (find and qualify, then score and route). The bottom one is inbound, from a demo form to a deal. Whatever works goes back into the Context OS every week.</p>
+  </div>
+  <figure class="board">
+    <a href="img/gtm-system.png" target="_blank"><img src="img/gtm-system.png" alt="Whiteboard of the full GTM system: Clay find and qualify, Clay and n8n scoring and routing, HubSpot demo to deal"></a>
+    <figcaption>The whole system as built. Full board on Miro: <a href="https://miro.com/app/board/uXjVEE-qShg=/" target="_blank">Adyen UK GTM System</a></figcaption>
+  </figure>
+  <div class="wrap" style="padding:0">
+    <div class="grid2">
+      <div class="card"><h4>1. Find and qualify (Clay)</h4><p>A free People search finds payments, digital, finance and tech leaders who started in the last 6 months. Free checks drop the wrong titles and excluded companies. Then the company gets checked for stores, online and segment, and the person gets checked for whether they actually joined from another company. Only then do I pay for an email.</p></div>
+      <div class="card"><h4>2. Score, route and write (Clay + n8n)</h4><p>Each person gets a fit score from 0 to 100. Clay sends the row to n8n, which routes it: 70+ is hot, under 70 is other, and anything missing a score, email or company goes to review. Emails 1 to 3 are written in Clay, with the angle set by persona and the proof line by segment.</p></div>
+      <div class="card"><h4>3. Inbound demo to deal (HubSpot)</h4><p>A demo form creates a Lead. HubSpot sends it to Clay for the same ICP check, and the answer comes back. A fit becomes an MQL with an owner and a call task. When I mark them SQL, a deal opens at Discovery held, sized by headcount.</p></div>
+      <div class="card"><h4>The loop</h4><p>Results, what broke and what each step cost go into the work log and the Context OS in GitHub, so the next build starts from what I learnt and not from scratch.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <span class="num">04</span>
+  <h2>The build</h2>
+
+  <h3>Context OS (Claude Code + GitHub)</h3>
+  <p>Everything lives in one repo that Claude Code reads every session: sourced research, the ICP and personas, the signal matrix, the workflow specs, CRM rules and the n8n folder. GitHub is the only published copy. <a href="https://github.com/Tife726/adyen-uk-gtm-os" target="_blank">github.com/Tife726/adyen-uk-gtm-os</a></p>
+
+  <h3>Clay table structure</h3>
+  <figure><img src="img/clay-workbook.jpg" alt="Clay workbook overview with New Leaders, Companies and Exclusions tables"><figcaption>Three tables: New Leaders (people), Companies (one row per company, so I only enrich each company once) and Exclusions (41 domains: Adyen customers and competitors).</figcaption></figure>
+  <table>
+    <tr><th>Step</th><th class="n">In</th><th class="n">Out</th></tr>
+    <tr><td>Free People search, imported</td><td class="n"></td><td class="n">104</td></tr>
+    <tr><td>Title and person checks (free)</td><td class="n">104</td><td class="n">76</td></tr>
+    <tr><td>Company: HQ, size, stores + online, segment</td><td class="n">70 companies</td><td class="n">42</td></tr>
+    <tr><td>People at companies that passed</td><td class="n">76</td><td class="n">46</td></tr>
+    <tr><td>Joined from another company and still there</td><td class="n">46</td><td class="n">25</td></tr>
+    <tr><td>Work email found and validated</td><td class="n">25</td><td class="n">19</td></tr>
+    <tr><td>Email on their own company domain</td><td class="n">19</td><td class="n">17</td></tr>
+  </table>
+  <p>Spend: 72.5 Data Credits and 239 Actions against a cap I set of 300 / 600. That's about 4.3 credits and 14 Actions per send-ready person. Each paid step was tested on 1 to 3 rows first. <a href="https://app.clay.com/shared-workbook/share_0tptv72NBEkoCy2wkkg" target="_blank">Clay workbook (template copy)</a></p>
+
+  <h3>Audience + Workflow (Clay)</h3>
+  <p>The same company check, built to run at scale. I imported 1,744 UK and Irish retail and F&amp;B companies into a Clay Audience for free and made a segment of 757 companies with 501 to 5,000 staff. A workflow sends a Claygent to each company's own website to check for stores and online selling, keeps the page as proof, and routes them to Ready for review or Needs research. On a test of 10: 4 ready, 4 not a fit, 2 need research, none wrongly marked ready. Clay's cheaper Classify step said Gymshark wasn't a fit, which is wrong, so I swapped it out.</p>
+
+  <h3>HubSpot pipeline architecture</h3>
+  <figure><img src="img/hubspot-pipeline.jpg" alt="HubSpot deal board for the Adyen UK and IE Unified Commerce pipeline with a test deal at Discovery held"><figcaption>The pipeline with the test deal Workflow 2 created.</figcaption></figure>
+  <table>
+    <tr><th>Stage</th><th class="n">Win %</th><th>Has to be filled in</th></tr>
+    <tr><td>Discovery held</td><td class="n">20%</td><td>Created by the workflow, amount from headcount</td></tr>
+    <tr><td>Payments review</td><td class="n">40%</td><td>Card volume, decision maker</td></tr>
+    <tr><td>Proposal and pricing</td><td class="n">60%</td><td>Amount</td></tr>
+    <tr><td>Pilot and integration</td><td class="n">75%</td><td></td></tr>
+    <tr><td>Contracting</td><td class="n">90%</td><td></td></tr>
+    <tr><td>Closed won / lost</td><td class="n">100% / 0%</td><td>Lost reason</td></tr>
+  </table>
+  <p>Lifecycle: Lead (filled in the form) &gt; MQL (Clay says it fits) &gt; SQL (set by hand after a call) &gt; Opportunity (deal exists) &gt; Customer. Two workflows do the moves. The stages follow what the buyer does, not what we do.</p>
+  <figure><img src="img/hubspot-dashboard.jpg" alt="HubSpot dashboard with contacts by lifecycle stage, demo requests by ICP fit, and deals by stage"><figcaption>Dashboard with test records only. One demo request met the criteria, one didn't, two needed review. The £250k deal came from the Jimmy Choo test.</figcaption></figure>
+
+  <h3>n8n automation logic</h3>
+  <figure><img src="img/n8n-workflow.jpg" alt="n8n workflow: Clay webhook, check score, add to Leads, log run, route to hot, other or review"><figcaption>Clay to Sheet: webhook, check the score, add to the Leads tab, log the run, then route.</figcaption></figure>
+  <ul>
+    <li><b>Trigger:</b> an HTTP API column in Clay posts one row to the webhook. Auto-run is off, so I decide when it runs.</li>
+    <li><b>Rule:</b> fit score 70+ is hot, under 70 is other. A missing score, email or company goes to review, and it never gets a guessed score.</li>
+    <li><b>Fit score (Clay formula, free):</b> title fits 15, company passes ICP 35, joined from outside 35, segment A/B/C 10/6/3, still in the role 5. I set the weights so an internal move at a good company lands on 65 and stays under 70.</li>
+    <li><b>Safety:</b> every run writes a line to a Runs tab. If the Sheet append fails, an alert goes to Slack so the lead isn't lost. Hot rows also post to Slack.</li>
+  </ul>
+  <p>Result: all 104 rows went into the Sheet with no duplicates. 19 hot, 85 review. The workflow file is in the repo: <a href="https://github.com/Tife726/adyen-uk-gtm-os/blob/main/n8n/clay-to-sheet.json" target="_blank">n8n/clay-to-sheet.json</a></p>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <span class="num">05</span>
+  <h2>What worked and what broke</h2>
+  <div class="grid2">
+    <div class="card"><h4>Worked</h4>
+      <p><b>Free checks first.</b> Title, start date and exclusions cost nothing and removed 28 of 104 people before I spent anything.</p>
+      <p><b>Claygent only where it's unclear.</b> The cheap AI step decided most companies. Claygent was used on 12 and sorted 11 of them from their store finder or shop pages.</p>
+      <p><b>Testing on 1 to 3 rows</b> before every paid column. No credits wasted on a broken prompt.</p>
+      <p><b>One ICP check reused</b> for outbound, the Audience and inbound demo requests.</p>
+    </div>
+    <div class="card"><h4>Broke (and the fix)</h4>
+      <p><b>"New leaders" who weren't new.</b> The search counts internal promotions. 20 of 46 were internal moves or had no history. Fix: check the previous employer before paying for emails.</p>
+      <p><b>Wrong company match.</b> A test ASOS demo request got matched to the wrong company and went to review. To fix: check the enriched domain matches the email domain.</p>
+      <p><b>Rows overwriting each other.</b> When Clay sent 5 rows at once, n8n ran all 5 but only 2 ended up in the Sheet. Fix: send one row at a time.</p>
+      <p><b>A claim I couldn't back up.</b> One proof line said Starbucks UK used Adyen in stores and online. My source only covered stores, so I changed it.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Where</th><th>Number</th></tr>
+    <tr><td>Week 1 replatform signal, measured</td><td>0 real replatforms in 30 days, so I switched to new leaders</td></tr>
+    <tr><td>Week 2 Clay funnel</td><td>104 people &gt; 46 at fitting companies &gt; 25 real new leaders &gt; 17 send ready</td></tr>
+    <tr><td>Week 2 spend</td><td>72.5 Data Credits, 239 Actions</td></tr>
+    <tr><td>Week 2B Audience</td><td>1,744 companies, segment of 757, 10 tested for 9.6 Data Credits</td></tr>
+    <tr><td>Week 3 HubSpot tests</td><td>Jimmy Choo: MQL then a £250k deal. Target: unqualified. Gmail: review.</td></tr>
+    <tr><td>Week 4 n8n</td><td>104 rows routed, 19 hot, 85 review, 0 Data Credits</td></tr>
+  </table>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <span class="num">06</span>
+  <h2>What I'd do next</h2>
+  <ul>
+    <li><b>Connect the sequencer</b> and send the 17 emails from a paused campaign, then measure replies by persona and segment.</li>
+    <li><b>Reply handling in n8n:</b> sort replies into interested, later, wrong person and unsubscribe, and push interested ones into HubSpot as deals.</li>
+    <li><b>Run the email search wider</b> so "other" gets real rows, and dedupe on email so a rerun doesn't add a row twice.</li>
+    <li><b>Make HubSpot safer:</b> write Needs review when Clay can't enrich, instead of letting the workflow time out.</li>
+    <li><b>Run it weekly.</b> The 6-month window keeps moving, so new leaders show up every week. I'd add payments hires (S2) as the second signal.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Links</h2>
+  <div class="links">
+    <a href="https://github.com/Tife726/adyen-uk-gtm-os" target="_blank"><b>GitHub: the Context OS</b><span>Research, ICP, signals, specs, CRM rules, n8n folder, weekly work logs</span></a>
+    <a href="https://miro.com/app/board/uXjVEE-qShg=/" target="_blank"><b>Miro: whiteboard of the system</b><span>The design from Week 1 and the system as built</span></a>
+    <a href="https://app.clay.com/shared-workbook/share_0tptv72NBEkoCy2wkkg" target="_blank"><b>Clay: Week 2 workbook</b><span>Shared as a template copy (setup, no lead data)</span></a>
+    <a href="https://github.com/Tife726/adyen-uk-gtm-os/blob/main/output/campaigns/new-leader-uk/workflow-spec.md" target="_blank"><b>Workflow spec: new leader, first 6 months</b><span>Signals, routing, angles, emails and the n8n rule</span></a>
+    <a href="https://github.com/Tife726/adyen-uk-gtm-os/blob/main/context/docs/crm-rules.md" target="_blank"><b>HubSpot rules</b><span>Lifecycle stages, pipeline, required fields</span></a>
+    <a href="https://github.com/Tife726/adyen-uk-gtm-os/blob/main/output/campaigns/inbound-demo-uk/README.md" target="_blank"><b>Inbound demo to deal: build and tests</b><span>HubSpot workflows and what each test did</span></a>
+    <a href="https://github.com/Tife726/adyen-uk-gtm-os/tree/main/n8n" target="_blank"><b>n8n folder</b><span>Workflow JSON, wireframe card and the n8n CLAUDE.md</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Tife Adunade · Treford GTM Engineering Bootcamp, Cohort 1 · Built from public sources, not affiliated with Adyen.
+</div></footer>
+</body>
+</html>
