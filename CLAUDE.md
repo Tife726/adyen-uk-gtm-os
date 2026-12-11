@@ -13,6 +13,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
   - `icp.md`: five layers, not a fit, open questions, challenge log.
   - `personas.md`: champion (Head of Payments / Ecommerce), economic buyer (CFO), influencer (CTO).
   - `signal-matrix.md`: segments x personas, 9 scored signals, 4 priorities, workflow tracker.
+- `context/docs/crm-rules.md`: HubSpot rules, lifecycle stages, lead status, pipeline, fields. Read before touching HubSpot.
 - `context/docs/gtm-system.md`: the outbound system, 13 steps, tools, decisions, feedback loop, Mermaid chart. Read before designing any workflow.
 - `context/positioning/`, `context/messaging/`, `context/brand-kit/`: empty for now (stretch step 10). `/campaign-copy` creates `context/messaging/facts.md`.
 - `diagrams/`: `adyen-uk-gtm-system.json` (flowchart spec for the miro-gtm-flowchart skill), `.svg` (laid out for Miro), `.png` (rough preview). I fixed a few things on the board by hand that the SVG doesn't have, so rebuilding and re-sending would undo them.
@@ -21,6 +22,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - `meetings/`: call notes, one file per meeting.
 - `output/campaigns/pos-replatform-uk/workflow-spec.md`: workflow W1 (POS or ecommerce replatform). Parked, 0 real replatforms in 30 days.
 - `output/campaigns/new-leader-uk/workflow-spec.md`: workflow W6 (new payments, digital, finance or technology leader, first 6 months), the Week 2 Clay build. Signals, angles and Emails 1-3 done. `clay-build/` has the build guide, flow diagram and README with the workbook link, funnel and spend. `audience-workflow/` is Week 2B (audience segment + ICP check workflow).
+- `output/campaigns/inbound-demo-uk/README.md`: Week 3, demo request to MQL to deal, tests and links.
 - `tools/`: `claude-code-prompts.md` (the steps that run on this laptop: GitHub, treg, Miro; the Notion prompt is dropped), rex (Clay SDK), crawl4ai, agent-browser, markitdown. Each tool has a README.
 - `weekly-priorities/`: one file per ISO week, linked to the work log of the same name.
 - `work-log/`: one file per ISO week; every change gets a timestamped entry.
@@ -37,7 +39,7 @@ Adyen (adyen.com, AMS: ADYEN): one platform for payments online, in-store and in
 - Claude Code + GitHub: where the Context OS lives; GitHub is the source of truth: https://github.com/Tife726/adyen-uk-gtm-os (public).
 - Clay: signals, enrichment, ICP check, people, email waterfall. Workspace "Tife's Workspace"; Week 2 workbook linked in `output/campaigns/new-leader-uk/clay-build/README.md`. Leads stay in Clay, never in this repo.
 - treg (CLI): paid data lookups. Check the price before every call.
-- HubSpot: CRM. n8n: scheduling, reply handling, weekly report.
+- HubSpot: CRM, connected to Clay. Rules in `context/docs/crm-rules.md`. n8n: scheduling, reply handling, weekly report.
 - PlusVibe: email sequences. HeyReach: LinkedIn steps (to confirm).
 - Token savers: crawl4ai (sites to Markdown), markitdown (PDFs to Markdown), agent-browser (real browser), rex (Clay from the terminal).
 - Miro (plugin miro@miro-ai, project scope): GTM system diagram, board "Adyen UK GTM System": https://miro.com/app/board/uXjVEE-qShg=/
